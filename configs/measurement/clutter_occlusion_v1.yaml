@@ -1,0 +1,25 @@
+# Clutter-occlusion measurement of the evaluation layouts (how much of the target other objects hide).
+# scripts/measure_clutter_occlusion.py --config <this> --cell <name> --out-dir <dir>
+env_id: OUAPickClutter-v0
+region: [-0.12, 0.12, -0.20, 0.20]      # footprint-centre region (m), unchanged from the default env
+min_gap: 0.005
+seeds: {start: 0, num: 200}             # dev seeds (0-999): scene statistics only, no test seeds used
+surface_points: 2048                    # GT samples of the posed target mesh, seed = scene_seed * 16 + target_slot
+visibility_tol: 0.005                   # |depth - z| <= 5 mm and pixel in the target mask
+seen_alone_floor: 0.10                  # clutter occlusion undefined (NaN) when seen_alone < floor
+relevance:
+  s: 0.01                               # r(x) = max_c exp(-|x - c|^2 / s^2)
+  contact_max_separation: 0.001         # PhysX contact points closer than this count as touching
+bins: [0.3, 0.6, 0.9]                   # low [0, .3), medium [.3, .6), high [.6, .9), extreme >= .9
+camera_configs:
+  C4: [base_camera, left_camera, right_camera, hand_camera]
+  C2: [base_camera, hand_camera]
+  C1: [hand_camera]
+min_scenes_per_bin_c4: 50               # flag threshold for the report
+cells:
+  k5_uniform:  {num_objects: 5,  layout_mode: uniform}
+  k5_near:     {num_objects: 5,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k8_uniform:  {num_objects: 8,  layout_mode: uniform}
+  k8_near:     {num_objects: 8,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k12_uniform: {num_objects: 12, layout_mode: uniform}
+  k12_near:    {num_objects: 12, layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}

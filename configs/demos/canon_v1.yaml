@@ -1,0 +1,20 @@
+# Demos with cleaner action labels (2026-11-29): the layout distribution of configs/demos/mixed_v1.yaml (K in
+# {5, 8, 12} x uniform / near-target, up to 3 targets per layout, clean successes only) on new seeds, recorded by the
+# scripted picker with two label changes (src/oua3d/experts/scripted_picker.py):
+#   clip: norm        the translation is scaled down to 3 cm as a vector instead of clipping each axis, so approach
+#                     labels keep the exact direction to the target (per-axis clipping saturates x / y to +-0.3,
+#                     which leaves only the sign)
+#   yaw_margin: 0.01  among grasps scoring within 0.01 of the best, the one needing the least wrist rotation
+#                     (round objects score almost the same at every yaw; the best one was set by sampling noise)
+# Seeds 23000-23719 are new layouts (mixed_v1 uses 21000-21719, dart_v1 22000-22719, DAgger 26000+).
+env_id: OUAPickClutter-v0
+targets_per_layout: 3
+seeds: {start: 23000, num: 720, shard: 60}
+expert: {clip: norm, yaw_margin: 0.01}
+cells:
+  k5_uniform:  {num_objects: 5,  layout_mode: uniform}
+  k5_near:     {num_objects: 5,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k8_uniform:  {num_objects: 8,  layout_mode: uniform}
+  k8_near:     {num_objects: 8,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k12_uniform: {num_objects: 12, layout_mode: uniform}
+  k12_near:    {num_objects: 12, layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}

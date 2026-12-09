@@ -1,0 +1,92 @@
+{
+ "best_epoch": 21,
+ "history": [
+  {
+   "epoch": 3,
+   "patch_iou": 0.3631578947368421,
+   "pixel_precision": 0.3995800221010063,
+   "pixel_recall": 0.9003224909278733,
+   "pixel_iou_median": 0.3525118312098743,
+   "majority_instance_correct": 0.7835820895522388
+  },
+  {
+   "epoch": 6,
+   "patch_iou": 0.5237228491687902,
+   "pixel_precision": 0.5767660315741139,
+   "pixel_recall": 0.9274329192382063,
+   "pixel_iou_median": 0.5409209610317801,
+   "majority_instance_correct": 0.9626865671641791
+  },
+  {
+   "epoch": 9,
+   "patch_iou": 0.5880043325209856,
+   "pixel_precision": 0.6473363610728377,
+   "pixel_recall": 0.934895902312399,
+   "pixel_iou_median": 0.6134334104029631,
+   "majority_instance_correct": 0.9925373134328358
+  },
+  {
+   "epoch": 12,
+   "patch_iou": 0.6237068965517242,
+   "pixel_precision": 0.6861125527202555,
+   "pixel_recall": 0.9323596800254285,
+   "pixel_iou_median": 0.6486569784324596,
+   "majority_instance_correct": 0.9850746268656716
+  },
+  {
+   "epoch": 15,
+   "patch_iou": 0.6048773804630772,
+   "pixel_precision": 0.6613601346495186,
+   "pixel_recall": 0.953642756867004,
+   "pixel_iou_median": 0.6385880321483275,
+   "majority_instance_correct": 0.9701492537313433
+  },
+  {
+   "epoch": 18,
+   "patch_iou": 0.6456646547916973,
+   "pixel_precision": 0.710093967111511,
+   "pixel_recall": 0.9407762297035998,
+   "pixel_iou_median": 0.6681349980563493,
+   "majority_instance_correct": 0.9925373134328358
+  },
+  {
+   "epoch": 21,
+   "patch_iou": 0.6602000606244316,
+   "pixel_precision": 0.7307180194003069,
+   "pixel_recall": 0.9303333509919741,
+   "pixel_iou_median": 0.678747657159515,
+   "majority_instance_correct": 0.9850746268656716
+  },
+  {
+   "epoch": 24,
+   "patch_iou": 0.6007583965330444,
+   "pixel_precision": 0.6564299683661238,
+   "pixel_recall": 0.9646319497788255,
+   "pixel_iou_median": 0.6264349036548136,
+   "majority_instance_correct": 0.9925373134328358
+  },
+  {
+   "epoch": 27,
+   "patch_iou": 0.6586538461538461,
+   "pixel_precision": 0.7252657316448209,
+   "pixel_recall": 0.9418556141233809,
+   "pixel_iou_median": 0.6733458753636667,
+   "majority_instance_correct": 0.9925373134328358
+  },
+  {
+   "epoch": 30,
+   "patch_iou": 0.651249256395003,
+   "pixel_precision": 0.7208175337479145,
+   "pixel_recall": 0.9441004688369137,
+   "pixel_iou_median": 0.6714193477549988,
+   "majority_instance_correct": 0.9925373134328358
+  }
+ ],
+ "test": {
+  "patch_iou": 0.6354442196981485,
+  "pixel_precision": 0.7116829062146172,
+  "pixel_recall": 0.9445873151940396,
+  "pixel_iou_median": 0.6687606051233121,
+  "majority_instance_correct": 1.0
+ }
+}

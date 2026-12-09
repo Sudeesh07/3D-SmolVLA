@@ -1,0 +1,25 @@
+# DAgger data for E0 (2026-11-28): closed-loop rollouts of a trained policy on new training-distribution layouts,
+# labelled by the corrective scripted expert (src/oua3d/experts/corrective.py; scripts/dagger_rollouts.py).
+# Layout cells are those of the policy demos (seed s uses cell s % 6). Seeds 26000+ are new layouts
+# (mixed_v1: 21000-21719, DART: 22000-22719, recovery_v1: 24000-24095; policy evaluation stays at 50000+ / dev 0-999).
+# Iteration 1: rollouts of the 1365-demo E0 (outputs/smolvla/e0_c4_mixed_v1_b32_s20k/policy_best) on 26000-26359.
+env_id: OUAPickClutter-v0
+layouts: configs/demos/mixed_v1.yaml
+targets_per_layout: 1          # one target per layout: more distinct layouts for the same number of rollouts
+seeds: {start: 26000, num: 360, shard: 30}
+beta: 0.3                      # per-step probability of executing the expert's action instead of the policy's
+beta_seed_offset: 61           # mixing RNG = default_rng([seed, slot, beta_seed_offset, iteration])
+label_every: 2                 # label every 2nd frame (plus every frame where the expert acts); only labelled frames train
+n_action_steps: 10             # policy actions executed per predicted chunk, as in evaluation
+chunk: 50                      # expert continuation length per label (must equal SmolVLA chunk_size)
+max_steps: 150                 # = the env's episode limit
+camera_res: 256
+labeler:
+  xy_tol: 0.006                # m: within this lateral distance of the grasp point the expert descends / closes
+  z_tol: 0.004                 # m: this close above the grasp point counts as "at the grasp"
+  z_slack: 0.02                # m: up to 2 cm above the pregrasp height still counts as "on the descent line"
+  rot_tol: 0.1                 # rad: worse wrist alignment -> first re-align at the pregrasp pose
+  open_width: 0.07             # m: finger opening (both fingers, max 0.08) below which the gripper counts as closed
+  lift_tol: 0.01               # m
+  replan_dist: 0.01            # m: re-plan the grasp if the (unheld) target moved more than 1 cm since planning
+  replan_angle: 0.17           # rad (~10 deg)

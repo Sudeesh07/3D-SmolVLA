@@ -1,0 +1,66 @@
+{
+  "rows": [
+    {
+      "arm": "recorded",
+      "episodes": 24,
+      "closed": 24,
+      "selected": 24,
+      "pair_choice": 24,
+      "grasp_success": 24,
+      "success": 24,
+      "clean_success": 24,
+      "collided": 0,
+      "median_xy_mm": 1.89,
+      "median_yaw_deg": 0.01
+    },
+    {
+      "arm": "learned",
+      "episodes": 24,
+      "closed": 24,
+      "selected": 24,
+      "pair_choice": 24,
+      "grasp_success": 16,
+      "success": 13,
+      "clean_success": 11,
+      "collided": 6,
+      "median_xy_mm": 14.79,
+      "median_yaw_deg": 41.71
+    },
+    {
+      "arm": "E0",
+      "episodes": 24,
+      "closed": 23,
+      "selected": 3,
+      "pair_choice": 12,
+      "grasp_success": 2,
+      "success": 0,
+      "clean_success": 0,
+      "collided": 18,
+      "median_xy_mm": 137.36,
+      "median_yaw_deg": 48.93
+    }
+  ],
+  "learned_minus_e0_clean_rate": 0.4583333333333333,
+  "stratified_layout_bootstrap_interval": [
+    0.2916666666666667,
+    0.625
+  ],
+  "layouts": {
+    "train": 519,
+    "val": 64,
+    "test": 64
+  },
+  "demonstrations": {
+    "train": 1095,
+    "val": 134,
+    "test": 136,
+    "panel": 24
+  },
+  "test_waypoint_median": {
+    "xy_mm": 11.560198847994693,
+    "height_mm": 9.292500670552254,
+    "yaw_deg": 42.962274362017894
+  },
+  "largest_reset_camera_mae": 0.0,
+  "metric_definition": "Selection uses the nearest reset object XY collision footprint at the first close, with a 20 mm reach tolerance. No-close counts as a miss. Jaw angles are modulo 180 degrees. Position and angle medians use episodes with a close."
+}

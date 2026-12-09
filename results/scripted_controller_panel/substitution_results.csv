@@ -1,0 +1,5 @@
+arm,episodes,closed,selected,grasp_success,success,clean_success,collided,median_xy_mm,median_yaw_deg,recovered_clean,lost_clean,max_reset_camera_mae
+learned,24,24,24,16,13,11,6,14.79,41.71,0,0,0.0
+recorded_yaw,24,24,24,20,15,14,3,13.14,0.01,3,0,0.0
+recorded_xyz,24,24,24,20,19,16,7,1.83,41.73,6,1,0.0
+recorded,24,24,24,24,24,24,0,1.89,0.01,13,0,0.0

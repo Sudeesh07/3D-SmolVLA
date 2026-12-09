@@ -1,0 +1,15 @@
+# Policy demos from the evaluation distribution: K in {5, 8, 12} x uniform / near-target,
+# clean successes only. Seed s uses cell number s % 6 (config order). Each layout records the seed's own target
+# first, then up to targets_per_layout - 1 other target-eligible objects of the same, unchanged scene.
+# Cell kwargs are the same as configs/measurement/clutter_occlusion_v1.yaml.
+# scripts/record_demos.py --config <this> ...; run the seed range as parallel shards.
+env_id: OUAPickClutter-v0
+targets_per_layout: 3
+seeds: {start: 21000, num: 720, shard: 60}   # clutter demo seeds (20000+); 20000-20749 hold the v3 K=5 demos
+cells:
+  k5_uniform:  {num_objects: 5,  layout_mode: uniform}
+  k5_near:     {num_objects: 5,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k8_uniform:  {num_objects: 8,  layout_mode: uniform}
+  k8_near:     {num_objects: 8,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k12_uniform: {num_objects: 12, layout_mode: uniform}
+  k12_near:    {num_objects: 12, layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oua3d"
+version = "0.1.0"
+description = "Language-specified object picking in clutter with SmolVLA, 3D perception (multi-view fusion, point completion, calibrated confidence) and learned grasp models"
+readme = "README.md"
+license = { file = "LICENSE" }
+# Imports in both environments: oua3d (Python 3.10; simulation, perception) and oua3d-vla (Python 3.12; SmolVLA).
+# Dependencies are pinned per environment in envs/*.txt rather than resolved here, so installing this package never
+# changes an environment.
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

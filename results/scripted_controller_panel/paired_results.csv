@@ -1,0 +1,4 @@
+arm,episodes,closed,selected,pair_choice,grasp_success,success,clean_success,collided,median_xy_mm,median_yaw_deg
+recorded,24,24,24,24,24,24,24,0,1.89,0.01
+learned,24,24,24,24,16,13,11,6,14.79,41.71
+E0,24,23,3,12,2,0,0,18,137.36,48.93

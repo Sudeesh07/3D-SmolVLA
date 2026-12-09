@@ -1,0 +1,9 @@
+# Single-object demos (2026-12-02): one object on the clutter environment's table region (+-0.12 x +-0.20 m), so the
+# only question left is where the object is, not which one the instruction means. Same cameras, robot and expert as
+# mixed_v1; one episode per seed; clean successes only. 1380 seeds give about as many episodes as mixed_v1 (1365).
+# scripts/record_demos.py --config <this> ...; run the seed range as parallel shards.
+env_id: OUAPickClutter-v0
+targets_per_layout: 1
+seeds: {start: 30000, num: 1380, shard: 115}   # single-object demo seeds (30000-39999)
+cells:
+  k1_uniform: {num_objects: 1, layout_mode: uniform}

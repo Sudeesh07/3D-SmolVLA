@@ -1,0 +1,25 @@
+index,seed,slot,task,cell,learned_clean,recorded_yaw_clean,recorded_xyz_clean,recorded_clean
+1091,21575,0,pick up the sugar box,k12_near,0,1,0,1
+1092,21575,2,pick up the padlock,k12_near,0,0,1,1
+831,21437,2,pick up the cup,k12_near,1,1,1,1
+832,21437,6,pick up the meat can,k12_near,0,0,1,1
+1351,21712,0,pick up the plum,k12_uniform,0,0,1,1
+1352,21712,5,pick up the orange,k12_uniform,0,0,0,1
+647,21346,1,pick up the plum,k12_uniform,0,0,0,1
+648,21346,10,pick up the meat can,k12_uniform,0,0,0,1
+1179,21619,2,pick up the foam brick,k5_near,0,1,0,1
+1180,21619,4,pick up the cup,k5_near,1,1,1,1
+75,21043,2,pick up the plum,k5_near,0,1,0,1
+76,21043,4,pick up the rubik's cube,k5_near,1,1,1,1
+724,21384,3,pick up the pear,k5_uniform,1,1,1,1
+725,21384,4,pick up the padlock,k5_uniform,1,1,1,1
+460,21252,3,pick up the lemon,k5_uniform,1,1,1,1
+461,21252,4,pick up the padlock,k5_uniform,1,1,1,1
+671,21357,0,pick up the pear,k8_near,1,1,1,1
+673,21357,7,pick up the tuna can,k8_near,1,1,0,1
+124,21069,2,pick up the mug,k8_near,0,0,1,1
+126,21069,6,pick up the tuna can,k8_near,0,0,0,1
+89,21050,2,pick up the bleach bottle,k8_uniform,0,0,1,1
+90,21050,7,pick up the banana,k8_uniform,0,0,1,1
+258,21146,0,pick up the soup can,k8_uniform,1,1,1,1
+259,21146,1,pick up the cup,k8_uniform,1,1,1,1

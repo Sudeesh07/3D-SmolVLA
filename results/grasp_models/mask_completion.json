@@ -1,0 +1,112 @@
+[
+ {
+  "episode": "ep_021581_t01",
+  "task": "pick up the bleach bottle",
+  "predicted_pixels": 5872,
+  "predicted_on_target": 0.884,
+  "n_pred": 4570,
+  "n_oracle": 5342,
+  "conf_pred": 0.417,
+  "conf_oracle": 0.642,
+  "completion_gap_mm": 3.4
+ },
+ {
+  "episode": "ep_021197_t02",
+  "task": "pick up the bleach bottle",
+  "predicted_pixels": 7455,
+  "predicted_on_target": 0.812,
+  "n_pred": 5594,
+  "n_oracle": 6385,
+  "conf_pred": 0.664,
+  "conf_oracle": 0.64,
+  "completion_gap_mm": 3.5
+ },
+ {
+  "episode": "ep_021341_t00",
+  "task": "pick up the rubik's cube",
+  "predicted_pixels": 1394,
+  "predicted_on_target": 0.954,
+  "n_pred": 1204,
+  "n_oracle": 2048,
+  "conf_pred": 0.941,
+  "conf_oracle": 0.943,
+  "completion_gap_mm": 1.4
+ },
+ {
+  "episode": "ep_021293_t10",
+  "task": "pick up the bleach bottle",
+  "predicted_pixels": 6176,
+  "predicted_on_target": 0.87,
+  "n_pred": 5072,
+  "n_oracle": 5767,
+  "conf_pred": 0.465,
+  "conf_oracle": 0.691,
+  "completion_gap_mm": 3.8
+ },
+ {
+  "episode": "ep_021575_t00",
+  "task": "pick up the sugar box",
+  "predicted_pixels": 6275,
+  "predicted_on_target": 0.848,
+  "n_pred": 5437,
+  "n_oracle": 5886,
+  "conf_pred": 0.626,
+  "conf_oracle": 0.71,
+  "completion_gap_mm": 3.6
+ },
+ {
+  "episode": "ep_021575_t02",
+  "task": "pick up the padlock",
+  "predicted_pixels": 292,
+  "predicted_on_target": 1.0,
+  "n_pred": 249,
+  "n_oracle": 838,
+  "conf_pred": 0.952,
+  "conf_oracle": 0.961,
+  "completion_gap_mm": 1.4
+ },
+ {
+  "episode": "ep_021437_t02",
+  "task": "pick up the cup",
+  "predicted_pixels": 1565,
+  "predicted_on_target": 0.884,
+  "n_pred": 1435,
+  "n_oracle": 1938,
+  "conf_pred": 0.919,
+  "conf_oracle": 0.98,
+  "completion_gap_mm": 2.8
+ },
+ {
+  "episode": "ep_021437_t06",
+  "task": "pick up the meat can",
+  "predicted_pixels": 3041,
+  "predicted_on_target": 0.955,
+  "n_pred": 2640,
+  "n_oracle": 3421,
+  "conf_pred": 0.78,
+  "conf_oracle": 0.815,
+  "completion_gap_mm": 1.7
+ },
+ {
+  "episode": "ep_021437_t11",
+  "task": "pick up the peach",
+  "predicted_pixels": 919,
+  "predicted_on_target": 0.881,
+  "n_pred": 715,
+  "n_oracle": 1158,
+  "conf_pred": 0.963,
+  "conf_oracle": 0.984,
+  "completion_gap_mm": 2.6
+ },
+ {
+  "episode": "ep_021347_t00",
+  "task": "pick up the rubik's cube",
+  "predicted_pixels": 1199,
+  "predicted_on_target": 0.883,
+  "n_pred": 1102,
+  "n_oracle": 1561,
+  "conf_pred": 0.713,
+  "conf_oracle": 0.952,
+  "completion_gap_mm": 2.8
+ }
+]

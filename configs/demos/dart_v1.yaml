@@ -1,0 +1,23 @@
+# Noise-injected expert demos (DART-style; 2026-11-28): the same layout distribution as configs/demos/mixed_v1.yaml
+# (K in {5, 8, 12} x uniform / near-target, up to 3 targets per layout, clean successes only), but while recording,
+# some executed actions are perturbed and the recorded label is always the expert's clean (corrective) action.
+# Purpose: E0 fails because the demos never show how to get back on track after a small error
+# (src/oua3d/experts/action_noise.py). Seeds 22000-22719 are new layouts (mixed_v1 uses 21000-21719).
+# Perturbation sizes: 0.15 normalised units = 1.5 cm in x / y, 0.05 = 5 mm in z, 0.5 = 0.05 rad (~3 deg) of yaw;
+# the expert's proportional controller undoes each perturbation on the next clean step.
+env_id: OUAPickClutter-v0
+targets_per_layout: 3
+seeds: {start: 22000, num: 720, shard: 60}
+cells:
+  k5_uniform:  {num_objects: 5,  layout_mode: uniform}
+  k5_near:     {num_objects: 5,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k8_uniform:  {num_objects: 8,  layout_mode: uniform}
+  k8_near:     {num_objects: 8,  layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+  k12_uniform: {num_objects: 12, layout_mode: uniform}
+  k12_near:    {num_objects: 12, layout_mode: near_target, near_count: 3, near_radius: [0.06, 0.12]}
+action_noise:
+  phases: [pregrasp, descend]     # approach only: no perturbation while closing, lifting or holding
+  prob: 0.3                       # per-step probability of perturbing the executed action
+  sigma: [0.15, 0.15, 0.05, 0.0, 0.0, 0.5]   # x, y, z, rx, ry, rz (normalised pd_ee_delta_pose units)
+  min_height_m: 0.02              # keep the last 2 cm above the grasp point clean, so the grasp itself is valid
+  seed_offset: 77
