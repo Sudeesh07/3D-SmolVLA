@@ -9,17 +9,17 @@ mask is the oracle segmentation, i.e. object selection is not timed):
   full          observed points of every scene object + batched completion of all of them
   target_mc     target + MC-dropout (K passes), only for checkpoints trained with dropout
 
-Timing: oua3d.eval.latency.measure_latency (CUDA events, warm-up, N timed calls; host-side
+Timing: smolvla3d.eval.latency.measure_latency (CUDA events, warm-up, N timed calls; host-side
 numpy work inside a call is included). Calls cycle over the pre-rendered frames of
 `--num-scenes` dev seeds, so gated timings mix gate-on and gate-off frames in the
 proportion the gate fires on those scenes (reported).
 
 Outputs (refuses to overwrite): <out-dir>/latency.json and latency.parquet.
 
-Example (oua3d env, A6000/A40/A100 node):
+Example (smolvla3d env, A6000/A40/A100 node):
   PYTHONPATH=src python scripts/benchmark_perception_latency.py \
-      --checkpoint $OUA3D_ROOT/outputs/completion/smoke_v0/best.pt \
-      --out-dir $OUA3D_ROOT/outputs/latency/perception_v0
+      --checkpoint $SMOLVLA3D_ROOT/outputs/completion/smoke_v0/best.pt \
+      --out-dir $SMOLVLA3D_ROOT/outputs/latency/perception_v0
 """
 
 import argparse
@@ -32,14 +32,14 @@ import gymnasium as gym
 import numpy as np
 import torch
 
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.completion.data import make_input
-from oua3d.data.demo_io import CAMERAS
-from oua3d.eval.latency import measure_latency
-from oua3d.eval.results import write_table
-from oua3d.perception.geometry import backproject, voxel_downsample
-from oua3d.perception.occlusion import occlusion_boundary_ratio, occlusion_gate
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.completion.data import make_input
+from smolvla3d.data.demo_io import CAMERAS
+from smolvla3d.eval.latency import measure_latency
+from smolvla3d.eval.results import write_table
+from smolvla3d.perception.geometry import backproject, voxel_downsample
+from smolvla3d.perception.occlusion import occlusion_boundary_ratio, occlusion_gate
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
 
 
 def parse_args():
@@ -109,7 +109,7 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     device = "cuda"
     torch.manual_seed(0)
-    from oua3d.completion.model import CompletionNet, mc_dropout_predict
+    from smolvla3d.completion.model import CompletionNet, mc_dropout_predict
 
     if args.checkpoint:
         ckpt = torch.load(args.checkpoint, map_location=device)

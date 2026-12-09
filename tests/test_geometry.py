@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from oua3d.perception.geometry import (
+from smolvla3d.perception.geometry import (
     ROBOT_BASE_POSITION,
     backproject,
     crop_box,

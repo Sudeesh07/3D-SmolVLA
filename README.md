@@ -1,4 +1,4 @@
-# OUA3D-VLA
+# 3D-SmolVLA
 
 Language-specified object picking from cluttered tables with [SmolVLA](https://huggingface.co/lerobot/smolvla_base), a 3D perception path (multi-view fusion, point completion, calibrated confidence) and learned grasp models. Simulation only: ManiSkill 3, Franka Panda, YCB objects.
 
@@ -55,11 +55,11 @@ The grasp models run once on the first frame; SmolVLA makes every movement. The 
 
 | Path | Contents |
 |---|---|
-| `src/oua3d/envs` | the `OUAPickClutter-v0` task: seeded layouts, target and instruction, four cameras, success and collision logic |
-| `src/oua3d/experts` | privileged top-down grasp planner and phase controller (training data), DART noise, DAgger labeller |
-| `src/oua3d/perception`, `fusion`, `completion`, `uncertainty` | back-projection, occlusion measures, multi-view fusion, point completion, σ head, isotonic confidence |
-| `src/oua3d/vla` | SmolVLA data and agents, grasp input, aim check, LoRA + grounding, 3D tokens and zero-init injection |
-| `src/oua3d/eval`, `data`, `utils` | closed-loop rollouts and statistics, the HDF5 demo format, paths |
+| `src/smolvla3d/envs` | the `OUAPickClutter-v0` task: seeded layouts, target and instruction, four cameras, success and collision logic |
+| `src/smolvla3d/experts` | privileged top-down grasp planner and phase controller (training data), DART noise, DAgger labeller |
+| `src/smolvla3d/perception`, `fusion`, `completion`, `uncertainty` | back-projection, occlusion measures, multi-view fusion, point completion, σ head, isotonic confidence |
+| `src/smolvla3d/vla` | SmolVLA data and agents, grasp input, aim check, LoRA + grounding, 3D tokens and zero-init injection |
+| `src/smolvla3d/eval`, `data`, `utils` | closed-loop rollouts and statistics, the HDF5 demo format, paths |
 | `scripts/` | entry points: record demos, train and evaluate SmolVLA, build / train / calibrate completion, measurements |
 | `experiments/grasp_models` | target mask head, RGB-D grasp head, 3D grasp heads, SmolVLA driven by predicted grasps, probes |
 | `experiments/{recovery,small_layouts,grounded_pick,report}` | 3D-token arm evaluation, completion data splits, a scripted-controller picker, report figures |
@@ -73,15 +73,15 @@ Two conda environments, because ManiSkill and LeRobot pin different stacks. The 
 
 ```bash
 # simulation, perception, completion, confidence
-conda create -n oua3d python=3.10 -y && conda activate oua3d
-pip install -r envs/oua3d.txt
+conda create -n smolvla3d python=3.10 -y && conda activate smolvla3d
+pip install -r envs/smolvla3d.txt
 
 # SmolVLA (also has ManiSkill, for closed-loop evaluation)
-conda create -n oua3d-vla python=3.12 -y && conda activate oua3d-vla
-pip install -r envs/oua3d-vla.txt
+conda create -n smolvla3d-vla python=3.12 -y && conda activate smolvla3d-vla
+pip install -r envs/smolvla3d-vla.txt
 
-# where demos, checkpoints and outputs go (default ./oua3d_data)
-export OUA3D_ROOT=/path/with/space/oua3d_data HF_HOME=$OUA3D_ROOT/hf_cache PYTHONPATH=src
+# where demos, checkpoints and outputs go (default ./smolvla3d_data)
+export SMOLVLA3D_ROOT=/path/with/space/smolvla3d_data HF_HOME=$SMOLVLA3D_ROOT/hf_cache PYTHONPATH=src
 ```
 
 - **GPU:** CUDA compute capability ≥ 7.5 with Vulkan (the simulator renders on the GPU). Used: A40, A6000, A100, RTX PRO 6000, RTX 3090. V100 does not work with these CUDA 13 builds.
@@ -102,24 +102,24 @@ To check the reported numbers without a GPU, recount them from the shipped episo
 
 Development scenes are seeds 500–599; demos use seeds 20000+; seeds 50000+ are reserved for a final evaluation. Every training script checkpoints and resumes (`--resume`), and most accept `--smoke` for a two-minute end-to-end check.
 
-**1. Record expert demos** (`oua3d`, GPU). `mixed_v1` is 720 layouts (seeds 21000–21719), recorded in shards of 60:
+**1. Record expert demos** (`smolvla3d`, GPU). `mixed_v1` is 720 layouts (seeds 21000–21719), recorded in shards of 60:
 
 ```bash
 for s in $(seq 21000 60 21660); do
   python scripts/record_demos.py --config configs/demos/mixed_v1.yaml --seed-start $s --num-attempts 60 \
-      --out $OUA3D_ROOT/data/demos/mixed_v1/ouapick_mixed_v1_s$s-$((s + 59)).h5
+      --out $SMOLVLA3D_ROOT/data/demos/mixed_v1/ouapick_mixed_v1_s$s-$((s + 59)).h5
 done
 ```
 
-**2. Train SmolVLA** (`oua3d-vla`, one GPU, 2–6 h). Add `--oracle-waypoint` for the grasp-input policy; leave it out for plain SmolVLA:
+**2. Train SmolVLA** (`smolvla3d-vla`, one GPU, 2–6 h). Add `--oracle-waypoint` for the grasp-input policy; leave it out for plain SmolVLA:
 
 ```bash
-python scripts/train_smolvla.py --cameras C4 --demos $OUA3D_ROOT/data/demos/mixed_v1/*.h5 --oracle-waypoint \
+python scripts/train_smolvla.py --cameras C4 --demos $SMOLVLA3D_ROOT/data/demos/mixed_v1/*.h5 --oracle-waypoint \
     --batch-size 32 --steps 20000 --lr 1e-4 --warmup 1000 --val-every 1000 --val-batches 16 --save-every 500 \
-    --aim-episodes 64 --seed 0 --resume --out-dir $OUA3D_ROOT/outputs/smolvla/e0_c4_oracle_b32_s20k
+    --aim-episodes 64 --seed 0 --resume --out-dir $SMOLVLA3D_ROOT/outputs/smolvla/e0_c4_oracle_b32_s20k
 ```
 
-**3. Train the RGB-D grasp head and the target mask head** (`oua3d-vla`, GPU; the mask head also trains on a CPU). `prepare.py` caches frozen SigLIP features; it loads them from any SmolVLA checkpoint fine-tuned from `smolvla_base`, since the vision encoder is never trained (path set in `prepare.py`):
+**3. Train the RGB-D grasp head and the target mask head** (`smolvla3d-vla`, GPU; the mask head also trains on a CPU). `prepare.py` caches frozen SigLIP features; it loads them from any SmolVLA checkpoint fine-tuned from `smolvla_base`, since the vision encoder is never trained (path set in `prepare.py`):
 
 ```bash
 python experiments/grasp_models/prepare.py      # features + labels for every mixed_v1 layout
@@ -131,16 +131,16 @@ python experiments/grasp_models/target_mask.py  # instruction-conditioned target
 **4. Completion + confidence, then the 3D grasp heads** (only needed for the 3D grasp path):
 
 ```bash
-R=$OUA3D_ROOT/outputs/trajectory_conf_v1
-python experiments/small_layouts/prepare.py                                   # demo splits (oua3d)
+R=$SMOLVLA3D_ROOT/outputs/trajectory_conf_v1
+python experiments/small_layouts/prepare.py                                   # demo splits (smolvla3d)
 for split in train val calibration; do
-  python scripts/build_completion_from_demos.py --demos experiments/small_layouts/inputs/$split.h5 --out-dir $R/data/$split  # oua3d
-  python scripts/precompute_vision_features.py --split-dir $R/data/$split                                              # oua3d-vla
+  python scripts/build_completion_from_demos.py --demos experiments/small_layouts/inputs/$split.h5 --out-dir $R/data/$split  # smolvla3d
+  python scripts/precompute_vision_features.py --split-dir $R/data/$split                                              # smolvla3d-vla
 done
 python scripts/train_completion_mv.py --data-root $R/data --model fused --features both --epochs 20 --batch-size 16 \
-    --cameras base_camera left_camera right_camera hand_camera --seed 0 --out-dir $R/model                            # oua3d
+    --cameras base_camera left_camera right_camera hand_camera --seed 0 --out-dir $R/model                            # smolvla3d
 python scripts/fit_confidence.py --checkpoint $R/model/best.pt --data-root $R/data --split calibration --out-dir $R/conf
-python experiments/grasp_models/grasp_data.py                                 # oua3d-vla
+python experiments/grasp_models/grasp_data.py                                 # smolvla3d-vla
 python experiments/grasp_models/grasp_head.py --head vote                     # per-point head; omit --head for regression
 ```
 
@@ -149,15 +149,15 @@ python experiments/grasp_models/grasp_head.py --head vote                     # 
 ```bash
 # expert / plain SmolVLA / SmolVLA + expert's grasp (scripts/eval_policy.py)
 python scripts/eval_policy.py --policy expert --layout-config configs/demos/mixed_v1.yaml \
-    --seed-start 500 --num-episodes 100 --name expert --out-dir $OUA3D_ROOT/outputs/eval
-python scripts/eval_policy.py --policy smolvla --checkpoint $OUA3D_ROOT/outputs/smolvla/e0_c4_oracle_b32_s20k/policy_best_aim \
+    --seed-start 500 --num-episodes 100 --name expert --out-dir $SMOLVLA3D_ROOT/outputs/eval
+python scripts/eval_policy.py --policy smolvla --checkpoint $SMOLVLA3D_ROOT/outputs/smolvla/e0_c4_oracle_b32_s20k/policy_best_aim \
     --obs-mode rgb --n-action-steps 10 --layout-config configs/demos/mixed_v1.yaml \
-    --seed-start 500 --num-episodes 100 --name expert_grasp --out-dir $OUA3D_ROOT/outputs/eval
+    --seed-start 500 --num-episodes 100 --name expert_grasp --out-dir $SMOLVLA3D_ROOT/outputs/eval
 
 # SmolVLA driven by a learned grasp model: --source rgbd | grasp3d_<arm> | grasp3dvote_<arm>
 python experiments/grasp_models/predicted_oracle.py --source rgbd \
-    --checkpoint $OUA3D_ROOT/outputs/smolvla/e0_c4_oracle_b32_s20k/policy_best_aim \
-    --out $OUA3D_ROOT/outputs/eval/predicted_rgbd
+    --checkpoint $SMOLVLA3D_ROOT/outputs/smolvla/e0_c4_oracle_b32_s20k/policy_best_aim \
+    --out $SMOLVLA3D_ROOT/outputs/eval/predicted_rgbd
 ```
 
 The other SmolVLA variants in [docs/RESULTS.md](docs/RESULTS.md) use the same training command with one change each: `--cameras C4M` (mask image), `--waypoint-noise 0.01 0.005 20`, `--state-dropout 0.5 --state-noise-std 0.1`, `--lora-rank 16 --ground-weight 0.1 --ground-layers 10 13 15`, or another demo set (`dart_v1`, `canon_v1`, `single_v1`, or `mixed_v1` plus DAgger data from `scripts/dagger_rollouts.py`).

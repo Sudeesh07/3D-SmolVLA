@@ -6,9 +6,9 @@ import unittest
 
 import numpy as np
 
-from oua3d.envs.layout import Footprint, rectangle_corners, rectangles_overlap, sample_layout_near_target
-from oua3d.perception.geometry import project
-from oua3d.perception.occlusion import (
+from smolvla3d.envs.layout import Footprint, rectangle_corners, rectangles_overlap, sample_layout_near_target
+from smolvla3d.perception.geometry import project
+from smolvla3d.perception.occlusion import (
     CLUTTER_BINS,
     UNMATCHED,
     VISIBLE,

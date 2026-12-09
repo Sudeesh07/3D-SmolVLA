@@ -1,4 +1,4 @@
-"""Build a completion / uncertainty split from demo frames across whole episodes (`oua3d` env).
+"""Build a completion / uncertainty split from demo frames across whole episodes (`smolvla3d` env).
 
 Completion v1 holds only t = 0 scenes (objects resting, robot away). The policy also sees the target while the gripper
 approaches, closes on and lifts it; there the v1 model's error grows from ~1 mm to ~27 mm and its confidence is
@@ -20,12 +20,12 @@ import gymnasium as gym
 import h5py
 import numpy as np
 
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.completion.data import CompletionWriter
-from oua3d.envs.amodal import segmentation_ids
-from oua3d.perception.completion_data import build_completion_sample
-from oua3d.perception.geometry_pipeline import FUSION_CAMERAS
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.completion.data import CompletionWriter
+from smolvla3d.envs.amodal import segmentation_ids
+from smolvla3d.perception.completion_data import build_completion_sample
+from smolvla3d.perception.geometry_pipeline import FUSION_CAMERAS
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke
 
 
 def parse_args():

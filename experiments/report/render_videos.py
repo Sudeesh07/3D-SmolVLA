@@ -19,10 +19,10 @@ import imageio_ffmpeg
 import numpy as np
 import torch
 
-import oua3d.envs.ouapick  # noqa: F401  (registers the task)
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
-from oua3d.eval.rollout import ExpertPolicy, run_episode
-from oua3d.utils.paths import OUTPUTS
+import smolvla3d.envs.ouapick  # noqa: F401  (registers the task)
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+from smolvla3d.eval.rollout import ExpertPolicy, run_episode
+from smolvla3d.utils.paths import OUTPUTS
 
 RUNS = OUTPUTS / "smolvla"
 POLICIES = {  # name: (banner label, layout config, checkpoint or None)
@@ -46,7 +46,7 @@ def build(name):
     label, layouts, ckpt = POLICIES[name]
     if name == "expert":
         return ExpertPolicy(), label, layouts
-    from oua3d.vla.smolvla_policy import load_agent
+    from smolvla3d.vla.smolvla_policy import load_agent
 
     agent = load_agent(str(RUNS / ckpt), n_action_steps=10)
     if name in ("rgbd", "vote"):

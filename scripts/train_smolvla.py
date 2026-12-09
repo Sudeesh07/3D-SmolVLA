@@ -1,16 +1,16 @@
-"""Fine-tune SmolVLA on OUAPick expert demos (plain SmolVLA, "E0": RGB + proprioception). `oua3d-vla` env.
+"""Fine-tune SmolVLA on OUAPick expert demos (plain SmolVLA, "E0": RGB + proprioception). `smolvla3d-vla` env.
 
-Starts from `lerobot/smolvla_base`, replaces its features with ours (oua3d.vla.smolvla_policy),
+Starts from `lerobot/smolvla_base`, replaces its features with ours (smolvla3d.vla.smolvla_policy),
 normalises state / action with stats from the training demos, keeps LeRobot's defaults for what is
 trained (vision encoder and VLM frozen, action expert + state / action projections trained), AdamW
 with linear warm-up then cosine decay, bf16 autocast. A fixed fraction of demo *layouts* (seeds; all
 targets recorded on a seed together) is held out for validation loss. Saves the policy + processors with LeRobot's save_pretrained, a JSON log
 a loss curve, and the lowest-validation-loss checkpoint in <out-dir>/policy_best (final step in <out-dir>/policy).
 
-    export HF_HOME=$OUA3D_ROOT/hf_cache
+    export HF_HOME=$SMOLVLA3D_ROOT/hf_cache
     PYTHONPATH=src python scripts/train_smolvla.py \
-        --demos $OUA3D_ROOT/data/demos/pilot/ouapick_clutter_pilot_v2.h5 \
-        --steps 2000 --out-dir $OUA3D_ROOT/outputs/smolvla/e0_pilot
+        --demos $SMOLVLA3D_ROOT/data/demos/pilot/ouapick_clutter_pilot_v2.h5 \
+        --steps 2000 --out-dir $SMOLVLA3D_ROOT/outputs/smolvla/e0_pilot
 --cameras C2 (base + wrist, the pilot) or C4 (base, left, right, wrist; needs layout-v3 demos).
 
 Checkpoint / resume (for batch jobs): every --save-every steps the trainable parameters, optimiser, scheduler, RNG
@@ -19,7 +19,7 @@ states, log and best-so-far go to <out-dir>/checkpoint/last.pt (written atomical
 from the seed. --stop-after N ends this invocation after N more steps (tests the resume path).
 --smoke: 4 episodes, 30 steps, batch 4.
 
-E0 targeting options (2026-11-29): --aim-episodes N runs the aim check (oua3d.vla.aim: does the first predicted chunk
+E0 targeting options (2026-11-29): --aim-episodes N runs the aim check (smolvla3d.vla.aim: does the first predicted chunk
 head for the instructed object?) at every validation and keeps the lowest-aim-error checkpoint in policy_best_aim,
 since the flow-matching loss falls while E0 still ignores the target. --oracle-waypoint appends the expert's planned
 grasp (smolvla_policy.oracle_waypoint) to the normalised state through zero-initialised state-projection columns; the
@@ -45,8 +45,8 @@ import time
 import numpy as np
 import torch
 
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
-from oua3d.vla.smolvla_policy import (CAMERA_SETS, MASK_CAMERA, ORACLE_DIM, ORACLE_FILE, STATE_DIM, STATE_KEY,
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+from smolvla3d.vla.smolvla_policy import (CAMERA_SETS, MASK_CAMERA, ORACLE_DIM, ORACLE_FILE, STATE_DIM, STATE_KEY,
                                       DemoFrames, augment_state, make_config, oracle_waypoint, shift_images)
 
 
@@ -83,7 +83,7 @@ def parse_args():
     p.add_argument("--image-shift", type=int, default=0,
                    help="training only: shift every camera image by up to N pixels at random (replicate padding)")
     p.add_argument("--aim-episodes", type=int, default=0,
-                   help="E0: at every validation, the aim check (oua3d.vla.aim) on the first frame of up to N held-out "
+                   help="E0: at every validation, the aim check (smolvla3d.vla.aim) on the first frame of up to N held-out "
                         "episodes; the lowest-aim-error checkpoint is kept in <out-dir>/policy_best_aim")
     p.add_argument("--lora-rank", type=int, default=0,
                    help="E0: LoRA adapters of this rank on the language model's attention projections (0 = frozen)")
@@ -208,7 +208,7 @@ def main():
 
     aim_set = None
     if a.aim_episodes:
-        from oua3d.vla.aim import HORIZON, aim_report, commanded_xy, predict_chunks
+        from smolvla3d.vla.aim import HORIZON, aim_report, commanded_xy, predict_chunks
 
         eps, firsts = [], []
         for e in val_eps:  # demo episodes only (a DAgger rollout's first frame is not an expert frame)
@@ -261,7 +261,7 @@ def main():
             proj.weight[:, STATE_DIM:STATE_DIM + ORACLE_DIM].zero_()
     geo = None
     if a.arm != "e0":
-        from oua3d.vla.geometry_smolvla import GeometryFrameReader, build_geometry
+        from smolvla3d.vla.geometry_smolvla import GeometryFrameReader, build_geometry
 
         meta = dict(waypoint=a.waypoint, arm=a.arm, completion_ckpt=a.completion_ckpt, calibrator=a.calibrator, d_geo=128, min_obs_points=32)
         pipeline, injector = build_geometry(policy, meta, device=device)
@@ -276,18 +276,18 @@ def main():
         geo = dict(pipeline=pipeline, injector=injector, reader=reader)
     text_model = policy.model.vlm_with_expert.get_vlm_model().text_model
     if a.lora_rank:  # adapters on the frozen language model; merged into plain weights whenever a policy is saved
-        from oua3d.vla.lora import apply_lora
+        from smolvla3d.vla.lora import apply_lora
 
         print(f"LoRA rank {a.lora_rank} on {len(apply_lora(text_model, a.lora_rank, a.lora_alpha))} projections", flush=True)
     ground = None
     if a.ground_weight:
-        from oua3d.vla.grounding import GroundingHeads, StateTap
+        from smolvla3d.vla.grounding import GroundingHeads, StateTap
 
         ground = dict(tap=StateTap(text_model, a.ground_layers), n_img=sum(c != MASK_CAMERA for c in cameras.values()),
                       heads=GroundingHeads(a.ground_layers, text_model.config.hidden_size).to(device))
     target = None
     if a.target_weight:
-        from oua3d.vla.grounding import InputTap, TargetHead
+        from smolvla3d.vla.grounding import InputTap, TargetHead
 
         out_proj = policy.model.action_out_proj
         target = dict(tap=InputTap(out_proj), head=TargetHead(out_proj.in_features).to(device))
@@ -322,7 +322,7 @@ def main():
         if geo is None and (ground is not None or target is not None):
             from contextlib import ExitStack
 
-            from oua3d.vla.grounding import grounding_loss
+            from smolvla3d.vla.grounding import grounding_loss
 
             B, time, q = len(ids), None, len(ids) // 4
             if target is not None:  # first quarter at t = 1: pure noise, as at the first denoising step
@@ -360,7 +360,7 @@ def main():
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 loss, _ = policy.forward(batch)
             return loss
-        from oua3d.vla.geometry_smolvla import fusion_rgb, geometry_context, geometry_inputs
+        from smolvla3d.vla.geometry_smolvla import fusion_rgb, geometry_context, geometry_inputs
 
         rgb = fusion_rgb({k: v.to(device) for k, v in raw.items() if k.startswith("observation.images.")}, cameras)
         ctx, diag = geometry_context(geo["pipeline"], policy, rgb, geometry_inputs(frames, device))
@@ -413,7 +413,7 @@ def main():
         return v
 
     def aim_check():
-        """oua3d.vla.aim on the held-out first frames (fixed noise); training RNG state is restored."""
+        """smolvla3d.vla.aim on the held-out first frames (fixed noise); training RNG state is restored."""
         cpu_state, cuda_state = torch.get_rng_state(), torch.cuda.get_rng_state()
         policy.eval()
         preds = []
@@ -454,7 +454,7 @@ def main():
     def save(sub):
         d = os.path.join(a.out_dir, sub)
         if a.lora_rank:  # base weights as an ordinary SmolVLA checkpoint + the adapters (load_agent re-applies them)
-            from oua3d.vla.lora import LORA_FILE, adapter_state, unwrapped
+            from smolvla3d.vla.lora import LORA_FILE, adapter_state, unwrapped
 
             with unwrapped(text_model):
                 policy.save_pretrained(d)
@@ -471,7 +471,7 @@ def main():
             with open(os.path.join(d, ORACLE_FILE), "w") as f:
                 json.dump(dict(expert_options=expert_options, dims=["dx/0.1", "dy/0.1", "dz/0.1", "cos2yaw", "sin2yaw"]), f)
         if geo is not None:
-            from oua3d.vla.geometry_smolvla import save_geometry
+            from smolvla3d.vla.geometry_smolvla import save_geometry
 
             save_geometry(d, geo["pipeline"], geo["injector"])
 

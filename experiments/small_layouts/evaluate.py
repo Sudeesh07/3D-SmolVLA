@@ -9,9 +9,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"grasp_models"))
 from evaluate import MeasuredAgent
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
-from oua3d.eval.rollout import run_episode
-from oua3d.vla.smolvla_policy import load_agent
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+from smolvla3d.eval.rollout import run_episode
+from smolvla3d.vla.smolvla_policy import load_agent
 
 
 class InitialReach(MeasuredAgent):

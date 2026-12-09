@@ -5,15 +5,15 @@ import unittest
 
 import numpy as np
 
-from oua3d.eval.rollout import RandomPolicy, summarize, to_numpy
+from smolvla3d.eval.rollout import RandomPolicy, summarize, to_numpy
 
 try:
     import gymnasium as gym
     import torch
     from mani_skill import ASSET_DIR
 
-    import oua3d.envs.ouapick  # noqa: F401
-    from oua3d.eval.rollout import ExpertPolicy, run_episode
+    import smolvla3d.envs.ouapick  # noqa: F401
+    from smolvla3d.eval.rollout import ExpertPolicy, run_episode
 
     ENV_AVAILABLE = (torch.cuda.is_available() and torch.cuda.get_device_capability() >= (7, 5)
                      and (ASSET_DIR / "assets/mani_skill2_ycb/info_pick_v0.json").exists())

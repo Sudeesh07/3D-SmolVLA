@@ -6,7 +6,7 @@ target_mask.py (32 x 32 x 96 per view) the same way, into 8 x 8 x 1536, and trai
 head on them: each token predicts the target's coverage of its own 4 x 4 patches, so the output is still the
 32 x 32 map that target_mask.evaluate scores. Same labels, split, epochs and seed as target_mask.py, whose held-out
 result (32 x 32 input) is the reference. If the 8 x 8 grid matches it, a finer grid would not help E0 find the
-instructed object. Writes $OUA3D_ROOT/outputs/grasp_models/grid_probe_report[_<tag>].json only (no checkpoint; nothing the pipeline reads changes).
+instructed object. Writes $SMOLVLA3D_ROOT/outputs/grasp_models/grid_probe_report[_<tag>].json only (no checkpoint; nothing the pipeline reads changes).
 --width sets the token width after the first (projection) layer: 96 as in target_mask.py, 960 as SmolVLA's tokens.
 The test result is also split by layout cell.
 

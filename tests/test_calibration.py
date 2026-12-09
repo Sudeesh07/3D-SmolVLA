@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from oua3d.uncertainty.calibration import (
+from smolvla3d.uncertainty.calibration import (
     calibration_error,
     coverage,
     exponential_nll,

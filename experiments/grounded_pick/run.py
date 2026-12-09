@@ -25,7 +25,7 @@ Each row records whether the right object was chosen and the grasp's distance to
 (evaluation only). Resumable: seeds already in <out>/<arm>.jsonl are skipped.
 
     PYTHONPATH=src python experiments/grounded_pick/run.py --arms expert waypoint observed confident \
-        --seed-start 500 --episodes 100 --out $OUA3D_ROOT/outputs/grounded_pick/dev
+        --seed-start 500 --episodes 100 --out $SMOLVLA3D_ROOT/outputs/grounded_pick/dev
 """
 import argparse
 import json
@@ -39,15 +39,15 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "grasp_models"))
 from live_demo import LiveGrasp  # noqa: E402
 
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells  # noqa: E402
-from oua3d.eval.rollout import run_episode, summarize  # noqa: E402
-from oua3d.experts.scripted_picker import ScriptedPicker  # noqa: E402
-from oua3d.experts.topdown_grasp import GraspCandidate, sample_topdown_grasps  # noqa: E402
-from oua3d.perception.geometry import backproject, voxel_downsample  # noqa: E402
-from oua3d.perception.geometry_pipeline import (FUSION_CAMERAS, GeometryPipeline, stack_observations,  # noqa: E402
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells  # noqa: E402
+from smolvla3d.eval.rollout import run_episode, summarize  # noqa: E402
+from smolvla3d.experts.scripted_picker import ScriptedPicker  # noqa: E402
+from smolvla3d.experts.topdown_grasp import GraspCandidate, sample_topdown_grasps  # noqa: E402
+from smolvla3d.perception.geometry import backproject, voxel_downsample  # noqa: E402
+from smolvla3d.perception.geometry_pipeline import (FUSION_CAMERAS, GeometryPipeline, stack_observations,  # noqa: E402
                                                 target_observation)
-from oua3d.vla.vision_features import smolvla_patch_features  # noqa: E402
-from oua3d.utils.paths import OUTPUTS  # noqa: E402
+from smolvla3d.vla.vision_features import smolvla_patch_features  # noqa: E402
+from smolvla3d.utils.paths import OUTPUTS  # noqa: E402
 
 ARMS = ("expert", "waypoint", "observed", "completed", "confident", "confident_oracle")
 RUNS = str(OUTPUTS)

@@ -4,8 +4,8 @@ import unittest
 
 import numpy as np
 
-from oua3d.completion.data import ARRAY_KEYS_PER_SAMPLE, select_cameras
-from oua3d.perception.occlusion import OBJECT, SELF, VISIBLE
+from smolvla3d.completion.data import ARRAY_KEYS_PER_SAMPLE, select_cameras
+from smolvla3d.perception.occlusion import OBJECT, SELF, VISIBLE
 
 
 def synthetic(num_cams=3):

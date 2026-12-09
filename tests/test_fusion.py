@@ -5,9 +5,9 @@ import unittest
 import numpy as np
 import torch
 
-from oua3d.fusion.lift import lift_patches
-from oua3d.fusion.model import MultiViewSpatialFusion, rope3d, sample_memory
-from oua3d.perception.geometry import backproject
+from smolvla3d.fusion.lift import lift_patches
+from smolvla3d.fusion.model import MultiViewSpatialFusion, rope3d, sample_memory
+from smolvla3d.perception.geometry import backproject
 
 
 def look_at_w2c(eye, target):

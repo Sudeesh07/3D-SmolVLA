@@ -9,13 +9,13 @@ import h5py
 import numpy as np
 import torch
 
-import oua3d.envs.ouapick
-from oua3d.envs.amodal import render_views, segmentation_ids
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
-from oua3d.eval.rollout import run_episode
-from oua3d.perception.meshes import sample_posed_surface
-from oua3d.perception.occlusion import occlusion_record, surface_visibility
-from oua3d.vla.smolvla_policy import SmolVLAAgent
+import smolvla3d.envs.ouapick
+from smolvla3d.envs.amodal import render_views, segmentation_ids
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+from smolvla3d.eval.rollout import run_episode
+from smolvla3d.perception.meshes import sample_posed_surface
+from smolvla3d.perception.occlusion import occlusion_record, surface_visibility
+from smolvla3d.vla.smolvla_policy import SmolVLAAgent
 from policy_clouds import FUSION_CAMERAS, Perception
 from train_policy_clouds import CLOUD, STEPS, agent_for
 

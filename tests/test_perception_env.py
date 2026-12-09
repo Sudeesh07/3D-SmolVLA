@@ -10,13 +10,13 @@ try:
     from mani_skill import ASSET_DIR
     from scipy.spatial import cKDTree
 
-    import oua3d.envs.ouapick  # noqa: F401
-    from oua3d.data.demo_io import CAMERAS
-    from oua3d.envs.amodal import render_views, segmentation_ids
-    from oua3d.perception.completion_data import build_completion_sample
-    from oua3d.perception.geometry import backproject
-    from oua3d.perception.meshes import sample_posed_surface
-    from oua3d.perception.occlusion import FS_FREE, FS_HIDDEN, FS_SURFACE, VISIBLE, freespace_labels
+    import smolvla3d.envs.ouapick  # noqa: F401
+    from smolvla3d.data.demo_io import CAMERAS
+    from smolvla3d.envs.amodal import render_views, segmentation_ids
+    from smolvla3d.perception.completion_data import build_completion_sample
+    from smolvla3d.perception.geometry import backproject
+    from smolvla3d.perception.meshes import sample_posed_surface
+    from smolvla3d.perception.occlusion import FS_FREE, FS_HIDDEN, FS_SURFACE, VISIBLE, freespace_labels
 
     AVAILABLE = (
         torch.cuda.is_available()

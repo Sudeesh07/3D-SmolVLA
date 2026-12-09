@@ -7,9 +7,9 @@ import h5py
 import numpy as np
 import torch
 
-from oua3d.utils.paths import OUTPUTS, ROOT
-from oua3d.vla.smolvla_policy import load_agent
-from oua3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.utils.paths import OUTPUTS, ROOT
+from smolvla3d.vla.smolvla_policy import load_agent
+from smolvla3d.vla.vision_features import smolvla_patch_features
 
 OUT = OUTPUTS / "grasp_models"
 # Any SmolVLA checkpoint fine-tuned from lerobot/smolvla_base: only its frozen SigLIP vision encoder is used.

@@ -17,8 +17,8 @@ try:
     from mani_skill import ASSET_DIR
     from mani_skill.utils.structs import Pose
 
-    import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-    from oua3d.envs.object_sets import OBJECT_SETS
+    import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+    from smolvla3d.envs.object_sets import OBJECT_SETS
 
     AVAILABLE = (
         torch.cuda.is_available()
@@ -29,7 +29,7 @@ except ImportError:
     AVAILABLE = False
 
 SKIP_REASON = "needs mani_skill, a CC>=7.5 CUDA GPU and YCB assets"
-_GPU_SUBPROCESS_FLAG = "OUA3D_GPU_TEST_SUBPROCESS"
+_GPU_SUBPROCESS_FLAG = "SMOLVLA3D_GPU_TEST_SUBPROCESS"
 
 
 def make(env_id="OUAPickClutter-v0", **kwargs):

@@ -1,8 +1,8 @@
-"""Aim check (oua3d.vla.aim) of saved SmolVLA E0 / oracle-waypoint checkpoints on their run's held-out layouts.
+"""Aim check (smolvla3d.vla.aim) of saved SmolVLA E0 / oracle-waypoint checkpoints on their run's held-out layouts.
 
 For runs trained before --aim-episodes existed, and to compare runs on the same episodes. The held-out episodes come
 from the train_log.json of --train-dir (default: the directory above the first checkpoint); DAgger rollouts are
-skipped. Writes one report per checkpoint to --out. `oua3d-vla` env, GPU (CPU works, ~45 s per frame).
+skipped. Writes one report per checkpoint to --out. `smolvla3d-vla` env, GPU (CPU works, ~45 s per frame).
 
     PYTHONPATH=src python scripts/probe_aim.py \
         --checkpoint <run>/policy_best <run>/policy --out <run>/aim.json
@@ -16,9 +16,9 @@ import h5py
 import numpy as np
 import torch
 
-from oua3d.utils.run_info import git_info
-from oua3d.vla.aim import HORIZON, aim_report, commanded_xy, first_frames, predict_chunks, subset
-from oua3d.vla.smolvla_policy import STATE_KEY, OracleWaypointAgent, SmolVLAAgent, load_agent, oracle_waypoint
+from smolvla3d.utils.run_info import git_info
+from smolvla3d.vla.aim import HORIZON, aim_report, commanded_xy, first_frames, predict_chunks, subset
+from smolvla3d.vla.smolvla_policy import STATE_KEY, OracleWaypointAgent, SmolVLAAgent, load_agent, oracle_waypoint
 
 
 def demo_episodes(identifiers: list[str], limit: int) -> list[str]:

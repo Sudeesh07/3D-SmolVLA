@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from oua3d.perception.occlusion import (
+from smolvla3d.perception.occlusion import (
     OBJECT,
     OUT_OF_VIEW,
     ROBOT,
@@ -87,11 +87,11 @@ class TestFreespace(unittest.TestCase):
         self.depth[0:5, 0:5] = 0  # invalid
 
     def run_labels(self, pts, **kw):
-        from oua3d.perception.occlusion import freespace_labels
+        from smolvla3d.perception.occlusion import freespace_labels
         return freespace_labels(np.array(pts, dtype=float), self.depth, K, E, tol=0.005, **kw)
 
     def test_cases(self):
-        from oua3d.perception.occlusion import FS_FREE, FS_HIDDEN, FS_SURFACE, FS_UNOBSERVED
+        from smolvla3d.perception.occlusion import FS_FREE, FS_HIDDEN, FS_SURFACE, FS_UNOBSERVED
         pts = [
             point_at(50, 50, 0.5),  # on the box face
             point_at(50, 50, 0.7),  # behind the box -> hidden
@@ -109,7 +109,7 @@ class TestFreespace(unittest.TestCase):
         self.assertEqual(self.run_labels([point_at(1, 1, 0.7)], invalid_is_free=True)[0], FS_FREE)
 
     def test_combine(self):
-        from oua3d.perception.occlusion import FS_FREE, FS_HIDDEN, FS_SURFACE, FS_UNOBSERVED, combine_freespace
+        from smolvla3d.perception.occlusion import FS_FREE, FS_HIDDEN, FS_SURFACE, FS_UNOBSERVED, combine_freespace
         a = np.array([FS_HIDDEN, FS_HIDDEN, FS_SURFACE, FS_UNOBSERVED], dtype=np.int8)
         b = np.array([FS_FREE, FS_SURFACE, FS_UNOBSERVED, FS_UNOBSERVED], dtype=np.int8)
         np.testing.assert_array_equal(combine_freespace([a, b]), [FS_FREE, FS_SURFACE, FS_SURFACE, FS_UNOBSERVED])

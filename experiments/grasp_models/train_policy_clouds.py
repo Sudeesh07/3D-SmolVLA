@@ -9,9 +9,9 @@ import torch
 from torch import nn
 
 from policy_clouds import BASE, CHUNK, FUSION_CAMERAS
-from oua3d.fusion.tokens import GeometryTokenizer, ROLE_MANIP
-from oua3d.vla.smolvla_injection import attach_geometry_injection
-from oua3d.vla.smolvla_policy import OracleWaypointAgent, STATE_KEY, load_agent
+from smolvla3d.fusion.tokens import GeometryTokenizer, ROLE_MANIP
+from smolvla3d.vla.smolvla_injection import attach_geometry_injection
+from smolvla3d.vla.smolvla_policy import OracleWaypointAgent, STATE_KEY, load_agent
 
 ARMS = ("baseline", "observed", "completed", "confident")
 STEPS, BATCH, MICRO = 20000, 32, 8

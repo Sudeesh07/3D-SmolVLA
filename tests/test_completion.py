@@ -9,10 +9,10 @@ import numpy as np
 try:
     import torch
 
-    from oua3d.completion.data import IN_DIM, UNIT, CompletionDataset, CompletionWriter, load_split, make_input
-    from oua3d.completion.evaluate import evaluate, predict_bundle
-    from oua3d.completion.losses import completion_losses, nearest_distance
-    from oua3d.completion.model import CompletionNet
+    from smolvla3d.completion.data import IN_DIM, UNIT, CompletionDataset, CompletionWriter, load_split, make_input
+    from smolvla3d.completion.evaluate import evaluate, predict_bundle
+    from smolvla3d.completion.losses import completion_losses, nearest_distance
+    from smolvla3d.completion.model import CompletionNet
     HAVE_TORCH = True
 except ImportError:
     HAVE_TORCH = False

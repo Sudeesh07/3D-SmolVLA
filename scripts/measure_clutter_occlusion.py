@@ -1,4 +1,4 @@
-"""Measure fused / self / clutter occlusion (and the contact-relevant versions) on OUAPick scenes (`oua3d` env, GPU).
+"""Measure fused / self / clutter occlusion (and the contact-relevant versions) on OUAPick scenes (`smolvla3d` env, GPU).
 
 Per scene seed of one config cell (K, layout mode), at t = 0:
   1. render all four cameras normally and with every other object and the robot hidden ("alone");
@@ -15,7 +15,7 @@ Resumable: one JSON line per seed, flushed; seeds already in --out-dir/<cell>.js
 --summarize only rebuilds <cell>_summary.json from the JSONL files.
 
     PYTHONPATH=src python scripts/measure_clutter_occlusion.py --config configs/measurement/clutter_occlusion_v1.yaml \
-        --cell k5_uniform --out-dir $OUA3D_ROOT/outputs/occlusion/clutter_v1
+        --cell k5_uniform --out-dir $SMOLVLA3D_ROOT/outputs/occlusion/clutter_v1
 """
 
 import argparse
@@ -27,15 +27,15 @@ import gymnasium as gym
 import numpy as np
 import yaml
 
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.data.demo_io import RECORDED_CAMERAS
-from oua3d.envs.amodal import render_views, segmentation_ids
-from oua3d.eval.stats import wilson_interval
-from oua3d.experts.scripted_picker import ScriptedPicker
-from oua3d.perception.geometry import pose_to_matrix, transform_points
-from oua3d.perception.meshes import sample_posed_surface
-from oua3d.perception.occlusion import clutter_bin, clutter_feature, occlusion_record, relevance_weights, surface_visibility
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.data.demo_io import RECORDED_CAMERAS
+from smolvla3d.envs.amodal import render_views, segmentation_ids
+from smolvla3d.eval.stats import wilson_interval
+from smolvla3d.experts.scripted_picker import ScriptedPicker
+from smolvla3d.perception.geometry import pose_to_matrix, transform_points
+from smolvla3d.perception.meshes import sample_posed_surface
+from smolvla3d.perception.occlusion import clutter_bin, clutter_feature, occlusion_record, relevance_weights, surface_visibility
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
 
 QUANTITIES = ("seen_in_scene", "seen_alone", "fused_occ", "self_hidden", "clutter_occ")
 

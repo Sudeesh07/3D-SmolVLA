@@ -10,7 +10,7 @@ try:
     import h5py
     import torch
 
-    from oua3d.vla.smolvla_policy import (ACTION_KEY, CAMERA_SETS, CAMERAS, STATE_KEY, DemoFrames, augment_state,
+    from smolvla3d.vla.smolvla_policy import (ACTION_KEY, CAMERA_SETS, CAMERAS, STATE_KEY, DemoFrames, augment_state,
                                           camera_map)
 
     AVAILABLE = True

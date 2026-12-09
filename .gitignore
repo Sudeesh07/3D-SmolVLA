@@ -3,8 +3,8 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Data, checkpoints and outputs live under $OUA3D_ROOT, never in git
-oua3d_data/
+# Data, checkpoints and outputs live under $SMOLVLA3D_ROOT, never in git
+smolvla3d_data/
 *.h5
 *.hdf5
 *.pt

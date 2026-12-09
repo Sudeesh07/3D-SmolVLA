@@ -1,10 +1,10 @@
-"""Noise injection for DART-style demos (oua3d.experts.action_noise). numpy only."""
+"""Noise injection for DART-style demos (smolvla3d.experts.action_noise). numpy only."""
 
 import unittest
 
 import numpy as np
 
-from oua3d.experts.action_noise import check_config, noise_rng, perturb
+from smolvla3d.experts.action_noise import check_config, noise_rng, perturb
 
 CFG = dict(phases=["pregrasp", "descend"], prob=1.0, sigma=[0.15, 0.15, 0.05, 0.0, 0.0, 0.5], min_height_m=0.02,
            seed_offset=77)

@@ -1,4 +1,4 @@
-"""Train + evaluate completion and uncertainty with or without multi-view fusion (docs/METHOD.md §3.2-3.4; `oua3d` env).
+"""Train + evaluate completion and uncertainty with or without multi-view fusion (docs/METHOD.md §3.2-3.4; `smolvla3d` env).
 
 Compares, on one v1 split (four cameras stored per scene):
   --model pointnet   the single-view-style CompletionNet (completion/model.py) on the points of --cameras (no fusion)
@@ -15,7 +15,7 @@ Evaluation (validation split; exact point-to-mesh error, completion.exact_distan
               calibration error; learned sigma vs the constant-sigma baseline), Spearman(sigma, d), AUSE
 Writes <out-dir>/{best.pt, report.json}.
 
-    PYTHONPATH=src python scripts/train_completion_mv.py --data-root $OUA3D_ROOT/data/completion/v1 \
+    PYTHONPATH=src python scripts/train_completion_mv.py --data-root $SMOLVLA3D_ROOT/data/completion/v1 \
         --model fused --cameras base_camera left_camera right_camera hand_camera --out-dir <dir>
 """
 
@@ -29,16 +29,16 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from oua3d.completion.data import UNIT, VISIBLE, CompletionDataset, load_split, select_cameras
-from oua3d.completion.exact_distance import point_mesh_distance, recover_pose, sample_seed
-from oua3d.completion.fused import FusedCompletionNet, fused_completion_losses
-from oua3d.completion.losses import completion_losses, nearest_distance
-from oua3d.completion.model import CompletionNet
-from oua3d.fusion.model import MultiViewSpatialFusion
-from oua3d.uncertainty import likelihood as lk
-from oua3d.uncertainty.calibration import sparsification, spearman
-from oua3d.uncertainty.compare import scene_split
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+from smolvla3d.completion.data import UNIT, VISIBLE, CompletionDataset, load_split, select_cameras
+from smolvla3d.completion.exact_distance import point_mesh_distance, recover_pose, sample_seed
+from smolvla3d.completion.fused import FusedCompletionNet, fused_completion_losses
+from smolvla3d.completion.losses import completion_losses, nearest_distance
+from smolvla3d.completion.model import CompletionNet
+from smolvla3d.fusion.model import MultiViewSpatialFusion
+from smolvla3d.uncertainty import likelihood as lk
+from smolvla3d.uncertainty.calibration import sparsification, spearman
+from smolvla3d.uncertainty.compare import scene_split
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
 
 
 def parse_args():

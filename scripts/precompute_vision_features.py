@@ -1,11 +1,11 @@
-"""Precompute frozen SmolVLA (SigLIP) patch features for every scene view of a completion split (`oua3d-vla` env).
+"""Precompute frozen SmolVLA (SigLIP) patch features for every scene view of a completion split (`smolvla3d-vla` env).
 
 The fusion's image features come from the VLA's frozen image encoder (docs/METHOD.md §3.2). They never change during
 training, so they are computed once per scene view and stored next to the split as scene_features.npy:
 (num_scenes, V, 768, 16, 16) float16, in the split's camera order. `completion.data.load_split` attaches them.
 
-    HF_HOME=$OUA3D_ROOT/hf_cache PYTHONPATH=src python \
-        scripts/precompute_vision_features.py --split-dir $OUA3D_ROOT/data/completion/v1/train
+    HF_HOME=$SMOLVLA3D_ROOT/hf_cache PYTHONPATH=src python \
+        scripts/precompute_vision_features.py --split-dir $SMOLVLA3D_ROOT/data/completion/v1/train
 """
 
 import argparse
@@ -16,7 +16,7 @@ import time
 import numpy as np
 import torch
 
-from oua3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.vla.vision_features import smolvla_patch_features
 
 
 def main():

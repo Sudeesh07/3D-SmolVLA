@@ -2,17 +2,17 @@
 displacement, steps and policy latency.
 
 Scenes come either from a seed range or from a scene list (JSON list, or {"scenes": [...]}, of entries with
-`seed` and an optional `bin` label). Writes <out-dir>/<name>.jsonl, .parquet (needs pyarrow, `oua3d` env only;
+`seed` and an optional `bin` label). Writes <out-dir>/<name>.jsonl, .parquet (needs pyarrow, `smolvla3d` env only;
 skipped with a warning elsewhere) and _summary.json (overall, per bin and per layout cell, Wilson 95 %
 intervals). Layouts that cannot be placed (some 12-object seeds) are counted as layout_failed. --smoke: 3 episodes.
 
 Built-in policies: random (lower bound, should be ~0 %) and expert (privileged scripted picker,
-upper bound). Learned policies use the same `oua3d.eval.rollout.Policy` interface.
+upper bound). Learned policies use the same `smolvla3d.eval.rollout.Policy` interface.
 
     PYTHONPATH=src python scripts/eval_policy.py --policy random --seed-start 1000 --num-episodes 50 \
-        --out-dir $OUA3D_ROOT/outputs/eval/random
+        --out-dir $SMOLVLA3D_ROOT/outputs/eval/random
     PYTHONPATH=src python scripts/eval_policy.py --policy expert --layout-config configs/demos/mixed_v1.yaml \
-        --seed-start 500 --num-episodes 100 --name expert_dev --out-dir $OUA3D_ROOT/outputs/eval
+        --seed-start 500 --num-episodes 100 --name expert_dev --out-dir $SMOLVLA3D_ROOT/outputs/eval
 """
 
 import argparse
@@ -24,9 +24,9 @@ from datetime import datetime
 
 import gymnasium as gym
 
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.eval.rollout import ExpertPolicy, RandomPolicy, run_episode, summarize
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.eval.rollout import ExpertPolicy, RandomPolicy, run_episode, summarize
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
 
 POLICIES = {"random": RandomPolicy, "expert": ExpertPolicy}
 
@@ -34,7 +34,7 @@ POLICIES = {"random": RandomPolicy, "expert": ExpertPolicy}
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--policy", choices=sorted(POLICIES) + ["smolvla"], required=True)
-    p.add_argument("--checkpoint", help="smolvla: <train out-dir>/policy (oua3d-vla env; use --obs-mode rgb)")
+    p.add_argument("--checkpoint", help="smolvla: <train out-dir>/policy (smolvla3d-vla env; use --obs-mode rgb)")
     p.add_argument("--n-action-steps", type=int, default=None, help="smolvla: actions executed per chunk")
     p.add_argument("--env-id", default="OUAPickClutter-v0")
     p.add_argument("--obs-mode", default="none", help="'none' for random/expert; 'rgbd' for learned policies")
@@ -76,12 +76,12 @@ def main():
     if os.path.exists(path):
         raise FileExistsError(path)
 
-    from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+    from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
 
     cells = load_cells(args.layout_config) if args.layout_config else [("default", {})]
     pool = EnvPool(args.env_id, obs_mode=args.obs_mode, control_mode="pd_ee_delta_pose")
     if args.policy == "smolvla":
-        from oua3d.vla.smolvla_policy import load_agent
+        from smolvla3d.vla.smolvla_policy import load_agent
 
         if args.obs_mode not in ("rgb", "rgb+depth+segmentation"):
             raise ValueError("smolvla needs --obs-mode rgb (plain SmolVLA) or rgb+depth+segmentation (3D-token arms)")
@@ -117,7 +117,7 @@ def main():
 
     meta = dict(script="eval_policy", args=vars(args), smoke=bool(args.smoke), **git_info())
     try:
-        from oua3d.eval.results import write_table
+        from smolvla3d.eval.results import write_table
 
         write_table(records, path.replace(".jsonl", ".parquet"), meta)
     except ImportError as e:

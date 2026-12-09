@@ -1,4 +1,4 @@
-"""Phase inference of the corrective DAgger expert (oua3d.experts.corrective.infer_phase). numpy + scipy only;
+"""Phase inference of the corrective DAgger expert (smolvla3d.experts.corrective.infer_phase). numpy + scipy only;
 the simulated labelling path needs a GPU and is exercised by scripts/dagger_rollouts.py."""
 
 import unittest
@@ -8,7 +8,7 @@ import numpy as np
 try:
     from scipy.spatial.transform import Rotation
 
-    from oua3d.experts.corrective import CLOSE, DESCEND, HOLD, LIFT, PREGRASP, LabelerConfig, infer_phase
+    from smolvla3d.experts.corrective import CLOSE, DESCEND, HOLD, LIFT, PREGRASP, LabelerConfig, infer_phase
     AVAILABLE = True
 except ImportError:  # torch / scipy missing
     AVAILABLE = False

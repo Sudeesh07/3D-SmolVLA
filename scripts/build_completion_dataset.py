@@ -9,9 +9,9 @@ labels (privileged), and the pixel occlusion per camera from an amodal re-render
 Seed ranges (perception data; disjoint from demos 20000+/30000+ and policy eval 50000+):
   train 100000-139999   val 140000-144999   test 145000-149999
 
-Example (oua3d env, A6000/A40/A100 node):
+Example (smolvla3d env, A6000/A40/A100 node):
   PYTHONPATH=src python scripts/build_completion_dataset.py --split train --seed-start 100000 --num 600 \
-      --out-dir $OUA3D_ROOT/data/completion/v0/train
+      --out-dir $SMOLVLA3D_ROOT/data/completion/v0/train
 """
 
 import argparse
@@ -22,12 +22,12 @@ import time
 import gymnasium as gym
 import numpy as np
 
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.completion.data import CompletionWriter
-from oua3d.envs.amodal import render_views, segmentation_ids
-from oua3d.perception.completion_data import build_completion_sample
-from oua3d.perception.occlusion import occlusion_fraction
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.completion.data import CompletionWriter
+from smolvla3d.envs.amodal import render_views, segmentation_ids
+from smolvla3d.perception.completion_data import build_completion_sample
+from smolvla3d.perception.occlusion import occlusion_fraction
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke
 
 SPLIT_SEEDS = dict(train=(100000, 139999), val=(140000, 144999), test=(145000, 149999))
 

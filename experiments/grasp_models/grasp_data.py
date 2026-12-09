@@ -3,7 +3,7 @@
 For each episode of episodes.json (first frame): mask head -> target pixels in the static views (table removed,
 mask_completion.predicted_seg) -> observed points -> fused completion (inferred points, sigma, calibrated
 confidence). The same is stored for the simulator's mask (oracle_*), for comparison only. Labels are the expert's
-recorded grasp (training labels). Writes $OUA3D_ROOT/outputs/grasp_models/grasp_data.npz. GPU: a few minutes; CPU: ~30 s per episode.
+recorded grasp (training labels). Writes $SMOLVLA3D_ROOT/outputs/grasp_models/grasp_data.npz. GPU: a few minutes; CPU: ~30 s per episode.
 
     PYTHONPATH=src python experiments/grasp_models/grasp_data.py [--limit N] [--device cuda]
 """
@@ -18,10 +18,10 @@ import torch
 from mask_completion import RUNS, predicted_seg
 from prepare import E0, OUT
 from target_mask import TargetMask
-from oua3d.perception.geometry_pipeline import FUSION_CAMERAS, GeometryPipeline, stack_observations, target_observation
-from oua3d.vla.geometry_smolvla import _camera
-from oua3d.vla.smolvla_policy import load_agent
-from oua3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.perception.geometry_pipeline import FUSION_CAMERAS, GeometryPipeline, stack_observations, target_observation
+from smolvla3d.vla.geometry_smolvla import _camera
+from smolvla3d.vla.smolvla_policy import load_agent
+from smolvla3d.vla.vision_features import smolvla_patch_features
 
 
 def main():

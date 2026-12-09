@@ -22,9 +22,9 @@ import h5py
 import numpy as np
 import torch
 
-from oua3d.vla.grounding import GroundingHeads, StateTap, coverage_blocks
-from oua3d.vla.smolvla_policy import ACTION_KEY, CAMERA_SETS, MASK_CAMERA, load_agent
-from oua3d.vla.aim import first_frames
+from smolvla3d.vla.grounding import GroundingHeads, StateTap, coverage_blocks
+from smolvla3d.vla.smolvla_policy import ACTION_KEY, CAMERA_SETS, MASK_CAMERA, load_agent
+from smolvla3d.vla.aim import first_frames
 
 
 def main():

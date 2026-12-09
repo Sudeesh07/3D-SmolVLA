@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import trimesh
 
-from oua3d.experts.topdown_grasp import (
+from smolvla3d.experts.topdown_grasp import (
     FINGER_Z,
     TABLE_CLEARANCE,
     sample_topdown_grasps,

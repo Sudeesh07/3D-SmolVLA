@@ -1,4 +1,4 @@
-"""SmolVLA vision-encoder patch features for the fusion (vla/vision_features.py). Needs the `oua3d-vla` env,
+"""SmolVLA vision-encoder patch features for the fusion (vla/vision_features.py). Needs the `smolvla3d-vla` env,
 a CUDA GPU and the cached `lerobot/smolvla_base` weights (HF_HOME); skipped otherwise."""
 
 import os
@@ -10,7 +10,7 @@ try:
     from lerobot.policies.smolvla import SmolVLAPolicy
     from lerobot.policies.smolvla.modeling_smolvla import resize_with_pad
 
-    from oua3d.vla.vision_features import smolvla_patch_features
+    from smolvla3d.vla.vision_features import smolvla_patch_features
 
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     AVAILABLE = torch.cuda.is_available() and torch.cuda.get_device_capability() >= (7, 5)
@@ -18,7 +18,7 @@ except ImportError:
     AVAILABLE = False
 
 
-@unittest.skipUnless(AVAILABLE, "needs lerobot (oua3d-vla env), a CC>=7.5 GPU and cached smolvla_base")
+@unittest.skipUnless(AVAILABLE, "needs lerobot (smolvla3d-vla env), a CC>=7.5 GPU and cached smolvla_base")
 class TestSmolVLAPatchFeatures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

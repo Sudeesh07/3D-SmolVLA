@@ -8,15 +8,15 @@ import unittest
 
 import numpy as np
 
-from oua3d.eval.latency import measure_latency
-from oua3d.eval.stats import bootstrap_ci, paired_bootstrap, wilson_interval
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+from smolvla3d.eval.latency import measure_latency
+from smolvla3d.eval.stats import bootstrap_ci, paired_bootstrap, wilson_interval
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
 
 try:
     import pandas as pd  # noqa: F401
     import pyarrow  # noqa: F401
 
-    from oua3d.eval.results import paired_comparison, rate_table, read_table, write_table
+    from smolvla3d.eval.results import paired_comparison, rate_table, read_table, write_table
     HAVE_PARQUET = True
 except ImportError:
     HAVE_PARQUET = False

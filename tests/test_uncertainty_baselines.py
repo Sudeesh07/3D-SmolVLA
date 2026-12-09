@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from oua3d.uncertainty.calibration import calibration_error
-from oua3d.uncertainty.compare import compare_signals, scene_split
-from oua3d.uncertainty.isotonic import (
+from smolvla3d.uncertainty.calibration import calibration_error
+from smolvla3d.uncertainty.compare import compare_signals, scene_split
+from smolvla3d.uncertainty.isotonic import (
     ConfidenceCalibrator,
     IsotonicMap,
     QuantileRecalibrator,
@@ -18,7 +18,7 @@ from oua3d.uncertainty.isotonic import (
 try:
     import torch
 
-    from oua3d.completion.model import CompletionNet, mc_dropout_predict
+    from smolvla3d.completion.model import CompletionNet, mc_dropout_predict
     HAVE_TORCH = True
 except ImportError:
     HAVE_TORCH = False

@@ -5,7 +5,7 @@ What each part of the repository does and how the parts connect. The method behi
 ## How the pieces fit
 
 ```
-configs/demos/*.yaml ──► scripts/record_demos.py ──► demos (HDF5, src/oua3d/data/demo_io.py)
+configs/demos/*.yaml ──► scripts/record_demos.py ──► demos (HDF5, src/smolvla3d/data/demo_io.py)
                          (privileged scripted expert)        │
                                                              ├──► scripts/train_smolvla.py ──► SmolVLA checkpoints
                                                              │
@@ -24,9 +24,9 @@ Evaluation:  scripts/eval_policy.py                    expert, random or a SmolV
              scripts/summarize_results.py                recount success rates from the episode files
 ```
 
-Two Python environments are used, because ManiSkill's renderer and LeRobot pin different stacks: `oua3d` (Python 3.10) for simulation, perception, completion and confidence, and `oua3d-vla` (Python 3.12) for anything that loads SmolVLA. Every module under `src/oua3d` that both need imports with numpy / torch only. Generated files go under `$OUA3D_ROOT` (`src/oua3d/utils/paths.py`).
+Two Python environments are used, because ManiSkill's renderer and LeRobot pin different stacks: `smolvla3d` (Python 3.10) for simulation, perception, completion and confidence, and `smolvla3d-vla` (Python 3.12) for anything that loads SmolVLA. Every module under `src/smolvla3d` that both need imports with numpy / torch only. Generated files go under `$SMOLVLA3D_ROOT` (`src/smolvla3d/utils/paths.py`).
 
-## `src/oua3d` (the library)
+## `src/smolvla3d` (the library)
 
 ### `envs/`: the task
 | File | What it does |
@@ -102,26 +102,26 @@ Two Python environments are used, because ManiSkill's renderer and LeRobot pin d
 | `eval/stats.py` | Wilson intervals, bootstrap and paired scene bootstrap. |
 | `eval/results.py` | Parquet result tables with run metadata. |
 | `eval/latency.py` | GPU / CPU latency timing. |
-| `utils/paths.py` | `$OUA3D_ROOT` and the data / output folders under it. |
+| `utils/paths.py` | `$SMOLVLA3D_ROOT` and the data / output folders under it. |
 | `utils/run_info.py` | Git commit stamping and the shared `--smoke` preset (a tiny run that exercises the whole code path). |
 
 ## `scripts/`: entry points
 
 | Script | Env | What it does |
 |---|---|---|
-| `record_demos.py` | oua3d | Records expert demos for a config (resumable shards; clean successes only). |
-| `dagger_rollouts.py` | oua3d-vla | Rolls out a SmolVLA checkpoint and labels its states with the corrective expert. |
-| `train_smolvla.py` | oua3d-vla | Fine-tunes SmolVLA: plain, grasp input, mask image, LoRA + grounding, target loss, 3D-token arms; checkpoints and resumes. |
-| `probe_aim.py` | oua3d-vla | Aim check of saved checkpoints on their run's held-out layouts. |
+| `record_demos.py` | smolvla3d | Records expert demos for a config (resumable shards; clean successes only). |
+| `dagger_rollouts.py` | smolvla3d-vla | Rolls out a SmolVLA checkpoint and labels its states with the corrective expert. |
+| `train_smolvla.py` | smolvla3d-vla | Fine-tunes SmolVLA: plain, grasp input, mask image, LoRA + grounding, target loss, 3D-token arms; checkpoints and resumes. |
+| `probe_aim.py` | smolvla3d-vla | Aim check of saved checkpoints on their run's held-out layouts. |
 | `eval_policy.py` | either | Closed-loop evaluation of the expert, a random policy or a SmolVLA checkpoint. |
 | `summarize_results.py` | either | Recounts success / clean / collided with Wilson intervals from episode files. |
-| `build_completion_dataset.py` | oua3d | Completion samples from freshly reset scenes (first frame, every object). |
-| `build_completion_from_demos.py` | oua3d | Completion samples from demo frames across whole episodes. |
-| `precompute_vision_features.py` | oua3d-vla | SigLIP features for every view of a completion split. |
-| `train_completion_mv.py` | oua3d | Trains and evaluates completion with or without multi-view fusion. |
-| `fit_confidence.py` | oua3d | Fits and scores the isotonic confidence calibrator. |
-| `measure_clutter_occlusion.py` | oua3d | Clutter occlusion of the evaluation layouts per camera set. |
-| `benchmark_perception_latency.py` | oua3d | Latency of the 3D perception path. |
+| `build_completion_dataset.py` | smolvla3d | Completion samples from freshly reset scenes (first frame, every object). |
+| `build_completion_from_demos.py` | smolvla3d | Completion samples from demo frames across whole episodes. |
+| `precompute_vision_features.py` | smolvla3d-vla | SigLIP features for every view of a completion split. |
+| `train_completion_mv.py` | smolvla3d | Trains and evaluates completion with or without multi-view fusion. |
+| `fit_confidence.py` | smolvla3d | Fits and scores the isotonic confidence calibrator. |
+| `measure_clutter_occlusion.py` | smolvla3d | Clutter occlusion of the evaluation layouts per camera set. |
+| `benchmark_perception_latency.py` | smolvla3d | Latency of the 3D perception path. |
 
 ## `experiments/`: the studies behind the results
 

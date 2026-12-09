@@ -19,12 +19,12 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import oua3d.envs.ouapick  # noqa: F401  (registers the task)
+import smolvla3d.envs.ouapick  # noqa: F401  (registers the task)
 from live_demo import LiveGrasp
 from prepare import CAMS, OUT
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
-from oua3d.eval.rollout import run_episode, summarize
-from oua3d.vla.smolvla_policy import OracleWaypointAgent, load_agent
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+from smolvla3d.eval.rollout import run_episode, summarize
+from smolvla3d.vla.smolvla_policy import OracleWaypointAgent, load_agent
 
 
 class Grasp3D:
@@ -37,7 +37,7 @@ class Grasp3D:
         from mask_completion import RUNS
         from grasp_head import GraspHead, GraspVote
         from target_mask import TargetMask
-        from oua3d.perception.geometry_pipeline import GeometryPipeline
+        from smolvla3d.perception.geometry_pipeline import GeometryPipeline
 
         self.fallback, self.device = fallback, device
         ck = torch.load(OUT / "mask_head.pt", weights_only=True, map_location=device)
@@ -58,8 +58,8 @@ class Grasp3D:
         from torch.nn import functional as F
         from mask_completion import predicted_seg
         from prepare import CAMS
-        from oua3d.perception.geometry_pipeline import FUSION_CAMERAS, stack_observations, target_observation
-        from oua3d.vla.vision_features import smolvla_patch_features
+        from smolvla3d.perception.geometry_pipeline import FUSION_CAMERAS, stack_observations, target_observation
+        from smolvla3d.vla.vision_features import smolvla_patch_features
 
         sd, sp, dev = obs["sensor_data"], obs["sensor_param"], self.device
         policy = self.fallback.policy
@@ -89,7 +89,7 @@ class Grasp3D:
 def landing(obs, xyz, object_ids, target_id) -> dict:
     """Measurement only: the object whose observed points (static cameras, simulator segmentation) lie nearest the
     predicted grasp in x / y, whether it is the instructed one, and the x / y distance to the instructed one."""
-    from oua3d.perception.geometry import backproject
+    from smolvla3d.perception.geometry import backproject
 
     sd, sp = obs["sensor_data"], obs["sensor_param"]
     points, ids = [], []

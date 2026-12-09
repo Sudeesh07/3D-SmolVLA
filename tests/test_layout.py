@@ -2,8 +2,8 @@ import unittest
 
 import numpy as np
 
-from oua3d.envs.layout import Footprint, rectangle_corners, rectangles_overlap, rotation_2d, sample_layout
-from oua3d.envs.object_sets import OBJECT_SET_V0, OBJECT_SETS, V1_DISTRACTOR_ONLY, ObjectSet, instruction_for
+from smolvla3d.envs.layout import Footprint, rectangle_corners, rectangles_overlap, rotation_2d, sample_layout
+from smolvla3d.envs.object_sets import OBJECT_SET_V0, OBJECT_SETS, V1_DISTRACTOR_ONLY, ObjectSet, instruction_for
 
 
 def unit_square_footprint(half=0.02, offset=(0.0, 0.0)):

@@ -5,8 +5,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from oua3d.vla.grounding import GroundingHeads, InputTap, StateTap, TargetHead, coverage_blocks, grounding_loss
-from oua3d.vla.lora import LoRALinear, adapter_state, apply_lora, load_adapters, unwrapped
+from smolvla3d.vla.grounding import GroundingHeads, InputTap, StateTap, TargetHead, coverage_blocks, grounding_loss
+from smolvla3d.vla.lora import LoRALinear, adapter_state, apply_lora, load_adapters, unwrapped
 
 
 class _Layer(nn.Module):

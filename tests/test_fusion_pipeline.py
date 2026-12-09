@@ -6,12 +6,12 @@ import unittest
 import numpy as np
 import torch
 
-from oua3d.completion.data import UNIT
-from oua3d.completion.fused import FusedCompletionNet, fused_completion_losses
-from oua3d.fusion.model import MultiViewSpatialFusion, cross_view_contrastive
-from oua3d.fusion.tokens import PROV_INF, PROV_OBS, PROV_SCENE, GeometryTokenizer, farthest_point_sample
-from oua3d.fusion.visibility import visibility_counts
-from oua3d.vla.injection import GeometryCrossAttentionBlock
+from smolvla3d.completion.data import UNIT
+from smolvla3d.completion.fused import FusedCompletionNet, fused_completion_losses
+from smolvla3d.fusion.model import MultiViewSpatialFusion, cross_view_contrastive
+from smolvla3d.fusion.tokens import PROV_INF, PROV_OBS, PROV_SCENE, GeometryTokenizer, farthest_point_sample
+from smolvla3d.fusion.visibility import visibility_counts
+from smolvla3d.vla.injection import GeometryCrossAttentionBlock
 from tests.test_fusion import K, look_at_w2c, plane_depth
 
 

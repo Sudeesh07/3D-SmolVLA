@@ -6,7 +6,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from oua3d.utils.paths import DEMOS
+from smolvla3d.utils.paths import DEMOS
 
 
 def main():

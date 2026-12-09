@@ -9,7 +9,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from oua3d.perception.geometry import backproject
+from smolvla3d.perception.geometry import backproject
 from prepare import CAMS, OUT, SEED
 from train import Waypoints, decode, grid_coords, project
 

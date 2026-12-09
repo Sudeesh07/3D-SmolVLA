@@ -1,5 +1,5 @@
 # DAgger data for E0 (2026-11-28): closed-loop rollouts of a trained policy on new training-distribution layouts,
-# labelled by the corrective scripted expert (src/oua3d/experts/corrective.py; scripts/dagger_rollouts.py).
+# labelled by the corrective scripted expert (src/smolvla3d/experts/corrective.py; scripts/dagger_rollouts.py).
 # Layout cells are those of the policy demos (seed s uses cell s % 6). Seeds 26000+ are new layouts
 # (mixed_v1: 21000-21719, DART: 22000-22719, recovery_v1: 24000-24095; policy evaluation stays at 50000+ / dev 0-999).
 # Iteration 1: rollouts of the 1365-demo E0 (outputs/smolvla/e0_c4_mixed_v1_b32_s20k/policy_best) on 26000-26359.

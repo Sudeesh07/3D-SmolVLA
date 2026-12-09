@@ -7,8 +7,8 @@ import numpy as np
 try:
     import torch
 
-    from oua3d.perception.geometry_pipeline import TorchConfidence, target_observation, torch_interp
-    from oua3d.uncertainty.isotonic import ConfidenceCalibrator
+    from smolvla3d.perception.geometry_pipeline import TorchConfidence, target_observation, torch_interp
+    from smolvla3d.uncertainty.isotonic import ConfidenceCalibrator
 
     AVAILABLE = True
 except ImportError:

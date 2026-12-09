@@ -9,7 +9,7 @@ Arms, identical except for the input points / features:
   completed  observed + inferred points (provenance flag)
   confident  observed + inferred points, provenance flag and confidence as a point feature
 Same layout split as the waypoint head (train.py); reports grasp xy / z / yaw error on held-out layouts and saves
-<out>/grasp_head_<arm>.pt (<out> = $OUA3D_ROOT/outputs/grasp_models). CPU: a few minutes per arm.
+<out>/grasp_head_<arm>.pt (<out> = $SMOLVLA3D_ROOT/outputs/grasp_models). CPU: a few minutes per arm.
 
 --head vote (GraspVote) replaces the single regressed offset with a per-point prediction: every point scores how close
 it lies to the grasp and predicts its own offset to the grasp and the yaw; the best-scoring point's prediction is the

@@ -1,6 +1,6 @@
 # Demos with cleaner action labels (2026-11-29): the layout distribution of configs/demos/mixed_v1.yaml (K in
 # {5, 8, 12} x uniform / near-target, up to 3 targets per layout, clean successes only) on new seeds, recorded by the
-# scripted picker with two label changes (src/oua3d/experts/scripted_picker.py):
+# scripted picker with two label changes (src/smolvla3d/experts/scripted_picker.py):
 #   clip: norm        the translation is scaled down to 3 cm as a vector instead of clipping each axis, so approach
 #                     labels keep the exact direction to the target (per-axis clipping saturates x / y to +-0.3,
 #                     which leaves only the sign)

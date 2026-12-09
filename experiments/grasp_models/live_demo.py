@@ -11,10 +11,10 @@ from torch.nn import functional as F
 from observed import DepthRefiner
 from prepare import CAMS, E0, OUT
 from train import Waypoints, decode, grid_coords, project
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
-from oua3d.eval.rollout import run_episode
-from oua3d.vla.smolvla_policy import load_agent
-from oua3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+from smolvla3d.eval.rollout import run_episode
+from smolvla3d.vla.smolvla_policy import load_agent
+from smolvla3d.vla.vision_features import smolvla_patch_features
 
 
 class LiveGrasp:
@@ -54,13 +54,13 @@ class LivePicker:
         self.predictor = predictor
 
     def reset(self, env, seed):
-        from oua3d.experts.scripted_picker import ScriptedPicker
+        from smolvla3d.experts.scripted_picker import ScriptedPicker
         self.controller = ScriptedPicker(env, seed=seed)
         self.instruction = env.unwrapped.instructions[0]
         self.pose = None
 
     def act(self, obs):
-        from oua3d.experts.topdown_grasp import GraspCandidate
+        from smolvla3d.experts.topdown_grasp import GraspCandidate
         if self.pose is None:
             xyz, yaw = self.predictor.predict(obs, self.instruction)
             self.pose = dict(xyz=xyz.tolist(), yaw=yaw)
@@ -71,7 +71,7 @@ class LivePicker:
 
 def main():
     import gymnasium as gym
-    import oua3d.envs.ouapick  # register the task
+    import smolvla3d.envs.ouapick  # register the task
 
     class Video(gym.Wrapper):
         def capture(self, obs):

@@ -1,4 +1,4 @@
-"""Fit and check the calibrated confidence c = P(d <= tau | sigma) of a trained fused completion model (`oua3d` env).
+"""Fit and check the calibrated confidence c = P(d <= tau | sigma) of a trained fused completion model (`smolvla3d` env).
 
 Runs the model on the validation split, computes the exact point-to-mesh error d of every inferred point, splits the
 scenes in two halves (uncertainty.compare.scene_split, seed 0), fits an isotonic map sigma -> P(d <= tau) on the first
@@ -11,8 +11,8 @@ the calibration error. Writes <out-dir>/report.json and <out-dir>/calibrator_tau
 for use by the policy; the held-out numbers above come from the half-split fit).
 
     PYTHONPATH=src python scripts/fit_confidence.py \
-        --checkpoint $OUA3D_ROOT/outputs/completion_mv_v1/C_fused_4cams/best.pt \
-        --data-root $OUA3D_ROOT/data/completion/v1 --out-dir $OUA3D_ROOT/outputs/confidence/C_fused_4cams
+        --checkpoint $SMOLVLA3D_ROOT/outputs/completion_mv_v1/C_fused_4cams/best.pt \
+        --data-root $SMOLVLA3D_ROOT/data/completion/v1 --out-dir $SMOLVLA3D_ROOT/outputs/confidence/C_fused_4cams
 """
 
 import argparse
@@ -27,12 +27,12 @@ from torch.utils.data import DataLoader
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from train_completion_mv import Model, prepare, to_dev  # noqa: E402
 
-from oua3d.completion.data import UNIT, CompletionDataset, load_split  # noqa: E402
-from oua3d.completion.exact_distance import point_mesh_distance, recover_pose, sample_seed  # noqa: E402
-from oua3d.uncertainty.calibration import spearman  # noqa: E402
-from oua3d.uncertainty.compare import scene_split  # noqa: E402
-from oua3d.uncertainty.isotonic import ConfidenceCalibrator, binary_reliability  # noqa: E402
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info  # noqa: E402
+from smolvla3d.completion.data import UNIT, CompletionDataset, load_split  # noqa: E402
+from smolvla3d.completion.exact_distance import point_mesh_distance, recover_pose, sample_seed  # noqa: E402
+from smolvla3d.uncertainty.calibration import spearman  # noqa: E402
+from smolvla3d.uncertainty.compare import scene_split  # noqa: E402
+from smolvla3d.uncertainty.isotonic import ConfidenceCalibrator, binary_reliability  # noqa: E402
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info  # noqa: E402
 
 
 def parse_args():

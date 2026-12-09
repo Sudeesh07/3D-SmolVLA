@@ -2,7 +2,7 @@
 
 Every attempt is logged to <out>.attempts.jsonl; only episodes passing --keep are
 written to <out> (default: clean successes = success and no robot/non-target
-contact). Layout: see src/oua3d/data/demo_io.py.
+contact). Layout: see src/smolvla3d/data/demo_io.py.
 
 Seed plan: demos use 20000+ (clutter) and 30000+ (single); development evaluation uses 500-599 and the
 reserved final evaluation 50000+, so demo and evaluation scenes never overlap.
@@ -18,12 +18,12 @@ The file is written as <out>.partial and renamed when the run finishes, so a kil
 file that looks complete; rerunning the same command restarts that shard (run shards in parallel and
 skip the ones whose output exists).
 
-Example (oua3d env, A6000/A40/A100 node):
+Example (smolvla3d env, A6000/A40/A100 node):
     PYTHONPATH=src python scripts/record_demos.py --env-id OUAPickClutter-v0 \
         --num-attempts 50 --seed-start 20000 \
-        --out $OUA3D_ROOT/data/demos/pilot/ouapick_clutter_pilot.h5
+        --out $SMOLVLA3D_ROOT/data/demos/pilot/ouapick_clutter_pilot.h5
     PYTHONPATH=src python scripts/record_demos.py --config configs/demos/mixed_v1.yaml \
-        --num-attempts 60 --seed-start 21000 --out $OUA3D_ROOT/data/demos/mixed_v1/s21000-21059.h5
+        --num-attempts 60 --seed-start 21000 --out $SMOLVLA3D_ROOT/data/demos/mixed_v1/s21000-21059.h5
 """
 
 import argparse
@@ -38,12 +38,12 @@ import numpy as np
 import torch
 import yaml
 
-import oua3d
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.data.demo_io import IMAGE_KEYS, LAYOUT_VERSION, write_episode
-from oua3d.experts.action_noise import check_config, noise_rng, perturb
-from oua3d.experts.scripted_picker import ScriptedPicker, Phase, GRIPPER_OPEN
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke
+import smolvla3d
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.data.demo_io import IMAGE_KEYS, LAYOUT_VERSION, write_episode
+from smolvla3d.experts.action_noise import check_config, noise_rng, perturb
+from smolvla3d.experts.scripted_picker import ScriptedPicker, Phase, GRIPPER_OPEN
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke
 
 INFO_KEYS = (
     "success",
@@ -188,7 +188,7 @@ def file_attrs(args, u, env_kwargs, cameras, cells, n_targets, version) -> dict:
         num_attempts=args.num_attempts,
         control_freq=u.control_freq,
         code_version=version,
-        oua3d_version=oua3d.__version__,
+        smolvla3d_version=smolvla3d.__version__,
         created=time.strftime("%Y-%m-%dT%H:%M:%S"),
         smoke=bool(args.smoke),
     )
@@ -300,7 +300,7 @@ def record_attempt(args, env, u, obs, seed, slot, default, cell, env_kwargs, sta
     buf = EpisodeBuffer(cameras)
     buf.add_obs(obs, u)
     done = False
-    noise_cfg = (args.cfg or {}).get("action_noise")  # DART-style demos (src/oua3d/experts/action_noise.py)
+    noise_cfg = (args.cfg or {}).get("action_noise")  # DART-style demos (src/smolvla3d/experts/action_noise.py)
     nrng = noise_rng(noise_cfg, seed, slot) if noise_cfg else None
     executed, perturbed = [], []
     while not done:

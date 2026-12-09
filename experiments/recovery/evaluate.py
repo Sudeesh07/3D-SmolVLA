@@ -12,13 +12,13 @@ import imageio_ffmpeg
 import numpy as np
 import torch
 
-import oua3d.envs.ouapick  # registers the simulator
-from oua3d.eval.layouts import EnvPool, cell_for_seed, load_cells
-from oua3d.eval.rollout import run_episode
-from oua3d.experts.scripted_picker import GRIPPER_OPEN, Phase, ScriptedPicker
-from oua3d.vla.smolvla_policy import load_agent
-from oua3d.perception.geometry_pipeline import FUSION_CAMERAS, target_observation
-from oua3d.experts.scripted_picker import POS_SCALE
+import smolvla3d.envs.ouapick  # registers the simulator
+from smolvla3d.eval.layouts import EnvPool, cell_for_seed, load_cells
+from smolvla3d.eval.rollout import run_episode
+from smolvla3d.experts.scripted_picker import GRIPPER_OPEN, Phase, ScriptedPicker
+from smolvla3d.vla.smolvla_policy import load_agent
+from smolvla3d.perception.geometry_pipeline import FUSION_CAMERAS, target_observation
+from smolvla3d.experts.scripted_picker import POS_SCALE
 
 
 class AlignThenAct:

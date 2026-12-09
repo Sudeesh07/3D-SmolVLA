@@ -11,7 +11,7 @@ import argparse
 import json
 import os
 
-from oua3d.eval.stats import wilson_interval
+from smolvla3d.eval.stats import wilson_interval
 
 
 def main():

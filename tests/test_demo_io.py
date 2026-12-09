@@ -5,7 +5,7 @@ import unittest
 import h5py
 import numpy as np
 
-from oua3d.data.demo_io import CAMERAS, episode_cameras, episode_name, list_episodes, read_episode, write_episode
+from smolvla3d.data.demo_io import CAMERAS, episode_cameras, episode_name, list_episodes, read_episode, write_episode
 
 
 def fake_episode(T=4, H=8, W=8, K=3, S=11, seed=0):

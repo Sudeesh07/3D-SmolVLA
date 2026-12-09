@@ -6,7 +6,7 @@ Rule for every evaluation: **no expert and no simulator information reaches the 
 
 ## 1. Task
 
-- **Environment:** `OUAPickClutter-v0` (`src/oua3d/envs/ouapick.py`), ManiSkill 3.0.1, Franka Panda with a wrist camera. Simulator 100 Hz, controller 20 Hz, 150 steps per episode.
+- **Environment:** `OUAPickClutter-v0` (`src/smolvla3d/envs/ouapick.py`), ManiSkill 3.0.1, Franka Panda with a wrist camera. Simulator 100 Hz, controller 20 Hz, 150 steps per episode.
 - **Scenes:** object set v1: 27 YCB objects with unique category names, 19 of which can be targets (the rest have no top-down grasp the expert can execute and appear only as clutter). K ∈ {5, 8, 12} objects, uniform or near-target layout (3 neighbours within 6–12 cm of the target); seed s uses layout cell s mod 6. Objects stand upright with random yaw, rejection-sampled in x ∈ [−0.12, 0.12], y ∈ [−0.20, 0.20] m with ≥ 5 mm gaps. Some 12-object layouts cannot be placed; they are counted, not hidden.
 - **Instruction:** "pick up the {category}". The reset option `target_slot` changes the target on an otherwise identical scene, which gives instruction-swap pairs.
 - **Cameras:** front (across the table, 90° field of view), left and right (50°), wrist (90°, moves with the hand); RGB, depth (mm) and segmentation at 256 × 256.

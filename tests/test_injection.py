@@ -11,7 +11,7 @@ try:
     import torch
     import torch.nn as nn
 
-    from oua3d.vla.injection import (
+    from smolvla3d.vla.injection import (
         GeometryContext,
         GeometryCrossAttentionBlock,
         GlobalConfidenceGate,

@@ -2,11 +2,11 @@
 
 At each step the executed action is the expert's with probability `beta` (DAgger mixing), else the policy's. Every
 `label_every`-th frame (and every frame where the expert acts) is labelled with the action chunk the scripted expert
-would execute from that exact state (src/oua3d/experts/corrective.py: the state is copied into a second,
+would execute from that exact state (src/smolvla3d/experts/corrective.py: the state is copied into a second,
 non-rendering env and the expert is simulated there). Training then uses only the labelled frames, each with its own
-expert chunk as the target (oua3d.vla.smolvla_policy.DemoFrames reads the `labels` group).
+expert chunk as the target (smolvla3d.vla.smolvla_policy.DemoFrames reads the `labels` group).
 
-Episodes use demo layout v3 (src/oua3d/data/demo_io.py: all four cameras with rgb / depth / segmentation, env states,
+Episodes use demo layout v3 (src/smolvla3d/data/demo_io.py: all four cameras with rgb / depth / segmentation, env states,
 info, privileged poses), with `actions` = the executed actions, plus
     labels/action_chunks (T, C, 7) float32  expert chunk from obs[t] (zeros where not labelled)
     labels/chunk_len     (T,)       int16
@@ -18,11 +18,11 @@ info, privileged poses), with `actions` = the executed actions, plus
 Every rollout is kept, failures included (the states a failing policy reaches are what DAgger needs). Scenes whose
 layout cannot be placed (K = 12) or that have no feasible grasp are counted, not hidden. Output: <out> (written as
 <out>.partial, renamed when the shard finishes; rerunning restarts an unfinished shard), <stem>.attempts.jsonl and
-<stem>.summary.json. `oua3d-vla` env, GPU node. --smoke: 2 layouts x 30 steps.
+<stem>.summary.json. `smolvla3d-vla` env, GPU node. --smoke: 2 layouts x 30 steps.
 
     PYTHONPATH=src python scripts/dagger_rollouts.py --config configs/dagger/dagger_v1.yaml \
-        --policy $OUA3D_ROOT/outputs/smolvla/e0_c4_mixed_v1_b32_s20k/policy_best --iteration 1 \
-        --seed-start 26000 --num-layouts 30 --out $OUA3D_ROOT/data/dagger/dagger_v1_it1/dagger_v1_it1_s26000-26029.h5
+        --policy $SMOLVLA3D_ROOT/outputs/smolvla/e0_c4_mixed_v1_b32_s20k/policy_best --iteration 1 \
+        --seed-start 26000 --num-layouts 30 --out $SMOLVLA3D_ROOT/data/dagger/dagger_v1_it1/dagger_v1_it1_s26000-26029.h5
 """
 
 import argparse
@@ -37,12 +37,12 @@ import numpy as np
 import torch
 import yaml
 
-import oua3d.envs.ouapick  # noqa: F401  (registers envs)
-from oua3d.data.demo_io import LAYOUT_VERSION, write_episode
-from oua3d.eval.layouts import cell_for_seed, load_cells
-from oua3d.eval.rollout import to_numpy
-from oua3d.experts.corrective import PHASES, CorrectiveExpert, LabelerConfig
-from oua3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
+import smolvla3d.envs.ouapick  # noqa: F401  (registers envs)
+from smolvla3d.data.demo_io import LAYOUT_VERSION, write_episode
+from smolvla3d.eval.layouts import cell_for_seed, load_cells
+from smolvla3d.eval.rollout import to_numpy
+from smolvla3d.experts.corrective import PHASES, CorrectiveExpert, LabelerConfig
+from smolvla3d.utils.run_info import add_smoke_flag, apply_smoke, git_info
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from record_demos import CAMERA_PARAM_KEYS, EpisodeBuffer, target_slots, to_np  # noqa: E402  (same storage as demos)
@@ -84,7 +84,7 @@ def main():
             print(f"removing unfinished {path} from an interrupted run", flush=True)
             os.remove(path)
 
-    from oua3d.vla.smolvla_policy import load_agent
+    from smolvla3d.vla.smolvla_policy import load_agent
 
     agent = load_agent(a.policy, n_action_steps=int(cfg["n_action_steps"]))
     if int(agent.policy.config.chunk_size) != int(cfg["chunk"]):

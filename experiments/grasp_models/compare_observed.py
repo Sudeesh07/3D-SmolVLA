@@ -3,7 +3,7 @@ import csv
 import json
 from statistics import median
 
-from oua3d.utils.paths import OUTPUTS
+from smolvla3d.utils.paths import OUTPUTS
 
 OUT = OUTPUTS / "grasp_models"
 

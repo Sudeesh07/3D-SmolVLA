@@ -11,12 +11,12 @@ from live_demo import LiveGrasp
 from mask_completion import predicted_seg
 from prepare import CAMS, OUT, ROOT
 from target_mask import TargetMask
-from oua3d.perception.geometry_pipeline import (
+from smolvla3d.perception.geometry_pipeline import (
     FUSION_CAMERAS, GeometryPipeline, stack_observations, target_observation,
 )
-from oua3d.vla.geometry_smolvla import _camera
-from oua3d.vla.smolvla_policy import oracle_waypoint, state_from
-from oua3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.vla.geometry_smolvla import _camera
+from smolvla3d.vla.smolvla_policy import oracle_waypoint, state_from
+from smolvla3d.vla.vision_features import smolvla_patch_features
 
 BASE = ROOT / "outputs/smolvla/e0_c4_oracle_b32_s20k/policy_best_aim"
 FILES = sorted((ROOT / "data/demos/canon_v1").glob("*.h5"))

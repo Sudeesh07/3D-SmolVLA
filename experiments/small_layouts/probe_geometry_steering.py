@@ -8,9 +8,9 @@ import h5py
 import numpy as np
 import torch
 
-from oua3d.vla.geometry_smolvla import fusion_rgb, geometry_inputs, read_geometry_frame
-from oua3d.vla.smolvla_policy import DemoFrames, CAMERA_SETS, load_agent
-from oua3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.vla.geometry_smolvla import fusion_rgb, geometry_inputs, read_geometry_frame
+from smolvla3d.vla.smolvla_policy import DemoFrames, CAMERA_SETS, load_agent
+from smolvla3d.vla.vision_features import smolvla_patch_features
 
 SHIFT_M = 0.030
 COMMAND_MM = 100.0  # Panda pd_ee_delta_pose, root-frame translation

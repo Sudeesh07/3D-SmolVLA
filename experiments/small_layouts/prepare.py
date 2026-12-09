@@ -6,7 +6,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from oua3d.utils.paths import OUTPUTS
+from smolvla3d.utils.paths import OUTPUTS
 
 OUT = Path(__file__).resolve().parent / "inputs"
 SOURCE = OUTPUTS / "grasp_models"

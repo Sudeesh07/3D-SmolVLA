@@ -2,7 +2,7 @@
 # (K in {5, 8, 12} x uniform / near-target, up to 3 targets per layout, clean successes only), but while recording,
 # some executed actions are perturbed and the recorded label is always the expert's clean (corrective) action.
 # Purpose: E0 fails because the demos never show how to get back on track after a small error
-# (src/oua3d/experts/action_noise.py). Seeds 22000-22719 are new layouts (mixed_v1 uses 21000-21719).
+# (src/smolvla3d/experts/action_noise.py). Seeds 22000-22719 are new layouts (mixed_v1 uses 21000-21719).
 # Perturbation sizes: 0.15 normalised units = 1.5 cm in x / y, 0.05 = 5 mm in z, 0.5 = 0.05 rad (~3 deg) of yaw;
 # the expert's proportional controller undoes each perturbation on the next clean step.
 env_id: OUAPickClutter-v0

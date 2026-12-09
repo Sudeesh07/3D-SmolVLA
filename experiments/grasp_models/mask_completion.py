@@ -21,12 +21,12 @@ from torch.nn import functional as F
 from prepare import CAMS, E0, OUT
 from target_mask import TargetMask
 from train import split
-from oua3d.perception.geometry import backproject
-from oua3d.perception.geometry_pipeline import FUSION_CAMERAS, GeometryPipeline, stack_observations, target_observation
-from oua3d.vla.geometry_smolvla import _camera
-from oua3d.vla.smolvla_policy import load_agent
-from oua3d.vla.vision_features import smolvla_patch_features
-from oua3d.utils.paths import OUTPUTS
+from smolvla3d.perception.geometry import backproject
+from smolvla3d.perception.geometry_pipeline import FUSION_CAMERAS, GeometryPipeline, stack_observations, target_observation
+from smolvla3d.vla.geometry_smolvla import _camera
+from smolvla3d.vla.smolvla_policy import load_agent
+from smolvla3d.vla.vision_features import smolvla_patch_features
+from smolvla3d.utils.paths import OUTPUTS
 
 RUNS = str(OUTPUTS)
 TABLE_Z = 0.004
